@@ -48,6 +48,11 @@ jobs:
       - name: the live page runs exactly the grader the gate measured, and facts.json carries its gate block (G3)
         run: node --test page.test.mjs
 
+      # claims.json: the six sealed claims, computed from the record. Like G3's test it compares hashes, so it runs
+      # here and NEVER inside the mutation gate (it would kill mutants by a hash mismatch alone).
+      - name: claims.json is the sealed claims' verdicts on the committed record, and each claim can fail
+        run: node --test claims.test.mjs
+
       - name: the LIVE page IS the gated code and data (fixpoint)
         run: |
           node make-page.mjs
