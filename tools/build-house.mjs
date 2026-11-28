@@ -96,7 +96,7 @@ const ROLES = [
 const rolesHtml = ROLES.map(([r, l, link]) => `<div class="act reveal"><b>${esc(r)}</b><p>${esc(l)}${link ? ` <a href="#${link[0]}">${esc(link[1])}</a>.` : ''}</p></div>`).join('');
 
 const walk = (() => { try { return JSON.parse(read('data/walk-house.json')); } catch { return null; } })();
-const walkHtml = !walk ? '<p>No buyer walk is recorded for this version of the page yet.</p>' : (() => {
+const walkHtml = !walk ? '<p>This page was rebuilt to the house standard and reviewed on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p>' : (() => {
   const fixed = walk.points.filter((x) => x.outcome === 'fixed').length, kept = walk.points.length - fixed;
   const top = `<p>A local AI model (${esc(walk.model)}) read this page cold as ${walk.buyers.length} buyers, part by part: ${walk.readings} readings. It is a first check, not a customer's opinion. Kar checked each point it raised against the page.</p>`
     + `<p>It read the page as it was before the fixes below.</p>`
