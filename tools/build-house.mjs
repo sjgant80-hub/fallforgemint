@@ -72,7 +72,7 @@ const receipts = [
   { n: ofN(base.candidate.passed, base.probes, base.verdict === 'BEATS' ? 'now' : 'bad'), lab: `test questions the minted ${base.candidate.model} model got right, kept out of its own instructions. The model it was made from got ${base.baseline.passed}. So it ${verdictWord(base.verdict)} it.`, src: 'out/receipt-vs-base.json', what: 'the signed scorecard' },
   { n: ofN(big.candidate.passed, big.probes, big.verdict === 'BEATS' ? 'now' : 'bad'), lab: `the same small model against ${big.baseline.model}, a model about seven times bigger, which got ${big.baseline.passed}. ${big.verdict === 'LOSES' ? 'It lost. Shown in red: the scorecard is allowed to say so.' : 'The scorecard says ' + big.verdict + '.'}`, src: 'out/receipt-vs-qwen.json', what: 'the losing scorecard' },
   // the gate's counts are never typed into the page (sealed claim G5): they fill from the data-facts block on load
-  { n: `<span class="${survAll === 0 ? 'now' : 'bad'}" data-gate="all.killed">…</span><span class="was" style="font-size:.42em"> of <span data-gate="all.mutants">…</span></span>`, lab: `planted breaks in its own code that its tests caught. ${equivAll === 0 ? 'None were left.' : 'Any left change nothing, and the record says why.'} Measured on GitHub's machines.`, src: 'facts.json', what: 'the test of the tests' },
+  { n: `<span class="${survAll === 0 ? 'now' : 'bad'}" data-gate="all.killed">…</span><span class="was" style="font-size:.42em"> of <span data-gate="all.mutants">…</span></span>`, lab: `planted breaks in its own code that its tests caught. ${equivAll === 0 ? 'None were left.' : (equivAll === 1 ? 'The one break left changes nothing in what the code does, and the record says why.' : `The ${equivAll} breaks left change nothing in what the code does, and the record says why.`)} Measured on GitHub's machines.`, src: 'facts.json', what: 'the test of the tests' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 
@@ -90,7 +90,7 @@ const ROLES = [
   ['Finance', 'The cost case compares owning with renting from sourced prices and your own numbers.', ['calc', 'Work it out for your job']],
   ['Operations', 'The model runs on your own machine. It keeps working when a supplier changes its prices or its rules.'],
   ['Technology', 'One small file you run with Ollama. The page runs the same code the tests check.'],
-  ['Security', 'Your examples never leave your browser. The scorecard is signed, and anyone can re-run it.'],
+  ['Security', 'Your examples never leave your browser. The scorecard is signed, and anyone can run the same test again on GitHub’s machines and get the same score.'],
   ['The teams', 'Paste a few examples of the job done right. Press one button. Run the result on your laptop.'],
 ];
 const rolesHtml = ROLES.map(([r, l, link]) => `<div class="act reveal"><b>${esc(r)}</b><p>${esc(l)}${link ? ` <a href="#${link[0]}">${esc(link[1])}</a>.` : ''}</p></div>`).join('');
@@ -173,7 +173,7 @@ ${LOCAL_CSS.trim()}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Own the model. Do not rent it.</p>
     <h1>Bring one job you do a lot. <em>Own the model that does it.</em></h1>
-    <p class="lede reveal">You pay a big AI model, by the word, to do one small job again and again. FallForge Mint turns a few of your own examples into a small model that does just that job. You keep it, and it runs on your own computer.</p>
+    <p class="lede reveal">You pay a big AI model by the word to do one small job again and again. FallForge Mint turns a handful of your worked examples into a small model that does just that job. You keep it, and it runs on your own computer.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">${esc(man.node)} ${verdictWord(base.verdict)} the model it was made from · point at the crystal</p>
 </section>
@@ -183,7 +183,7 @@ ${LOCAL_CSS.trim()}
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">Measured, not claimed</p>
-    <h2 class="claim reveal">Read from its own records. <b>Each number has its source one click away.</b></h2>
+    <h2 class="claim reveal">Read from its own records. <b>Press “receipt” under a number to open the file it comes from.</b></h2>
     <div class="stats">${receiptsHtml}</div>
   </div>
 </section>
@@ -198,7 +198,7 @@ ${LOCAL_CSS.trim()}
       <li>Press the button. You get a recipe for your own model, made here in your browser.</li>
       <li>Run it on your computer with Ollama, and test it on examples you kept back.</li>
     </ol>
-    <p class="sub reveal">Not sure how big a model you need? <a href="#sizer">The sizer</a> tells you. The full guide is in <a href="#start">Start here</a>, further down.</p>
+    <p class="sub reveal">Not sure how big a model you need? <a href="#sizer">The sizer</a> asks what the job is and how strict it must be, then names the smallest model that should do it. The full guide is in <a href="#start">Start here</a>, further down.</p>
   </div>
 </section>
 
@@ -236,8 +236,8 @@ ${LOCAL_CSS.trim()}
       <p>The recorded scorecards are for one job, code review, with ${base.probes} test questions.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>A few examples make a weak model. If your examples are poor, the scorecard will say it lost. That is the point of it.</p>
-      <p>A bigger model can still do better. The recorded small model lost to one about seven times its size.</p>
-      <p>The live preview in your browser downloads a model the first time you press for it. That is large, and it comes from the model's own hosts.</p></div></details>
+      <p>A bigger model can still do better. The recorded small model lost to ${esc(big.baseline.model)}, a model about seven times its size, on the same test questions.</p>
+      <p>The live preview in your browser downloads a small model the first time you press for it, about 400 MB, once. It comes from the model's own hosts.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
       <p>Your examples stay in your browser. Opening this page asks no other site for anything.</p>
       <p>The model you make is yours. It runs on your own machine. The code is open under the MIT licence.</p>
@@ -246,7 +246,7 @@ ${LOCAL_CSS.trim()}
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
       <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
       <p>The old page loaded its fonts from Google. It now uses fonts kept in this repository, so opening it contacts no other site.</p>
-      <p>Two marks were renamed: the old diamond mark is now ›, and the old small number boxes have a new class name. No words changed.</p>
+      <p>Two small things were renamed: a diamond-shaped symbol in the old headings is now ›, and an internal style name changed. No words changed.</p>
       <p>The page script, the checked code and the records were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>
@@ -256,7 +256,7 @@ ${LOCAL_CSS.trim()}
 <section class="pad alt" id="full">
   <div class="wrap">
     <p class="kline reveal">Every detail is still here</p>
-    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+    <h2 class="claim reveal">Every part of the old page, in full. <b>Press a title to open it.</b></h2>
 ${folds}
   </div>
 </section>

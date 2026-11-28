@@ -1,0 +1,250 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 9,
+ "chars": 45140,
+ "started": "2026-11-28T14:50:29.138Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 164,
+   "reply": "- \"FallForge Mint turns a few of your own examples into a small model that does just that job.\" This sentence is unclear about how many examples are needed and what constitutes \"a few.\"\n\n- \"Each number has its source one click away.\" This is unconvincing without a clear example or a link to demonstrate the process.\n\n- \"Not sure how big a model you need? The sizer tells you.\" This is missing details on how the sizer works and what factors it considers.\n\n- \"First, install the free Ollama app (Mac, Windows or Linux) — one minute, one time.\" This is unclear about whether the installation process is truly one-time or if it needs to be done every time you want to run the model."
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 155,
+   "reply": "- \"The recorded small model lost to one about seven times its size.\" This statement is unclear without additional context about the specific tasks and performance metrics being compared.\n\n- \"A scorecard is a measurement on one set of test questions. It is not a promise about every question.\" This is a bit vague. It would be more convincing if it provided more details on how the scorecard is generated and what it truly measures.\n\n- \"The live preview in your browser downloads a model the first time you press for it. That is large, and it comes from the model's own hosts.\" This could be clearer about the size of the model and the potential impact on the user's device.\n\n- \"Every part in full. One click opens each.\" This is a bit vague and could be more specific about what \"every part\" refers to and how it can be accessed."
+  },
+  {
+   "who": "CFO",
+   "part": 3,
+   "seconds": 180,
+   "reply": "- \"Owning isn't always cheaper, and we won't pretend it is.\" This statement is unclear without additional context or examples to illustrate when owning might be more expensive.\n\n- \"Your own one-off setup cost, £ — the hardware and time to run it yourself (0 if you already have the machine)\" This could be more specific about what is included in the \"hardware and time\" cost.\n\n- \"Your measured saving on repeated content, %\" This assumes the user has already measured the savings, which might not be the case for many users.\n\n- \"Opt-in and conservative: recycling only lowers the run cost on the repeating share of your work. On all-unique work it saves nothing — leave it off.\" This explanation could be clearer about how to input the \"Share of your runs that repeat content\" value."
+  },
+  {
+   "who": "CFO",
+   "part": 4,
+   "seconds": 151,
+   "reply": "- \"live A private Modelfile minted from your own examples — deterministic, reproducible\" - What does \"deterministic, reproducible\" mean in this context? How can I ensure the model file is truly reproducible?\n\n- \"live A one-click installer (Mac/Windows/Linux) — own it in a double-click\" - How does a \"double-click\" ensure the model is installed correctly and securely?\n\n- \"live A live in-browser preview — try it before you install anything\" - Is the in-browser preview a fully functional version of the model, or just a limited demo? How can I be sure it accurately represents the full model's capabilities?\n\n- \"live Re-run in your browser — the grading is deterministic (no model judges it), so anyone can re-check the scores\" - How does the browser re-run the model without a model judge? What ensures the re-run is not just a cached version?"
+  },
+  {
+   "who": "CFO",
+   "part": 5,
+   "seconds": 123,
+   "reply": "- The exact process of how the model is trained and the examples are used to fine-tune the model is not detailed.\n- How the \"Modelfile\" is structured and what each part of it represents is not explained.\n- The specific metrics or criteria used to determine the \"strength\" of the check are not clearly defined.\n- The impact of running the model offline and the potential limitations or drawbacks are not discussed."
+  },
+  {
+   "who": "CFO",
+   "part": 6,
+   "seconds": 151,
+   "reply": "- \"Take one repetitive AI job off the rented bill — and prove it.\" This statement is unclear without context on how the service achieves this.\n\n- \"The case below is computed from published UK and vendor figures with your inputs, and the calculator above says 'keep renting' when that is cheaper.\" It's unclear what specific inputs are required and how the calculator determines the cost comparison.\n\n- \"Every price from its published source, listed below.\" There are no prices or sources listed in the provided text.\n\n- \"Change any input.\" It's unclear what specific inputs can be changed in the calculator or how to do so."
+  },
+  {
+   "who": "CFO",
+   "part": 7,
+   "seconds": 141,
+   "reply": "- \"held back\" seems ambiguous without context. What exactly are the \"examples kept back\" and how do they define the job and become the test?\n- \"Size it, mint it, prove it\" is a good directive but lacks specific steps or criteria. What exactly does \"size it\" mean in this context?\n- \"Switch the routine share over\" is unclear. What does \"routine share\" refer to, and how does one \"switch\" it over?\n- \"Not always, and the page says so\" is a statement but lacks the specific detail on how small models on CPUs can vary across chip types. What are the exact conditions under which a borderline answer can flip?"
+  },
+  {
+   "who": "CFO",
+   "part": 8,
+   "seconds": 140,
+   "reply": "- \"The gate's own numbers are read from the runner's measurements.\" This is unclear. What specific numbers are being referred to, and how are they measured?\n\n- \"A browser-made scorecard carries a software key, so it proves the numbers are unedited, not who ran the test — the neutral re-run closes that gap.\" This is unconvincing. How does a software key prove that the numbers are unedited, and how does a neutral re-run close that gap?\n\n- \"The held-out claim is narrow: the answers were not in the spec the model was given; it says nothing about the base model's pre-training.\" This is missing context. What exactly does the held-out claim say, and why is it important?\n\n- \"Support, service levels, warranty and liability for a deployment are agreed in that deployment's agreement.\" This is unconvincing. How does one agree to these terms, and what are the specific details of the support and warranty?"
+  },
+  {
+   "who": "CFO",
+   "part": 9,
+   "seconds": 78,
+   "reply": "- \"One job you do a lot.\" This phrase is repeated and lacks context. It's unclear what specific job is being referred to.\n- \"Tell AI Native Solutions the repetitive thing you feed an AI most.\" It's not clear what \"the repetitive thing\" refers to without additional context.\n- \"If it's good, you talk. If it isn't, you've lost nothing and the scorecard says so plainly.\" This statement is vague and doesn't provide clear criteria for what constitutes a \"good\" model.\n- \"Draw on the Guided Entropy Principle (GEP) result that a stable system can stabilize a wrong reference:\" The reference to the Guided Entropy Principle is technical and may not be immediately clear to all readers."
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 152,
+   "reply": "- \"FallForge Mint turns a few of your own examples into a small model that does just that job.\" This sentence is unclear about how many examples are needed and what \"just that job\" means in detail.\n\n- \"Each number has its source one click away.\" This is unconvincing without a clear example or a link to demonstrate.\n\n- \"Not sure how big a model you need? The sizer tells you.\" This is missing a description of how the sizer works and what factors it considers.\n\n- \"First, install the free Ollama app (Mac, Windows or Linux) — one minute, one time.\" This is unclear about whether the installation process is truly one-time or if it needs to be done every time you want to run the model."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 157,
+   "reply": "- \"The recorded small model lost to one about seven times its size.\" This statement is unclear without additional context. How many times did the smaller model lose, and what does \"about seven times its size\" mean in terms of model parameters or performance metrics?\n\n- \"The live preview in your browser downloads a model the first time you press for it. That is large, and it comes from the model's own hosts.\" This could be more specific. How large is the model, and what are the potential security implications of downloading a large model from external hosts?\n\n- \"Describe the job + your load. Pick the kind of work, the answer shape, how strict it must be and where it'll run. Size it below .\" This is somewhat vague. What specific fields or options are available for describing the job and its requirements?\n\n- \"Don't trust us — check the maths yourself.\" This is a good security practice, but it would be more convincing if there were more details on how to verify the model's performance and the mathematical calculations involved."
+  },
+  {
+   "who": "CTO",
+   "part": 3,
+   "seconds": 138,
+   "reply": "- \"Owning isn't always cheaper, and we won't pretend it is.\" This statement is vague and does not provide specific examples or conditions under which owning might be more expensive.\n\n- \"Your own one-off setup cost, £ — the hardware and time to run it yourself (0 if you already have the machine)\" This line does not specify what is included in the \"hardware and time\" cost.\n\n- \"Your measured saving on repeated content, %\" This requires a specific percentage, but the text does not provide a default value or explain how to measure it.\n\n- \"run cost saved by recycling, per month\" This phrase is unclear without a specific number or explanation of what \"recycling\" means in this context."
+  },
+  {
+   "who": "CTO",
+   "part": 4,
+   "seconds": 148,
+   "reply": "- \"live A one-click installer (Mac/Windows/Linux) — own it in a double-click\" seems to imply a very simple installation process, but it's not clear what the \"own it in a double-click\" part means in practical terms. Could you elaborate on what this entails?\n\n- \"Held-out, hash-disjoint : the held-out answers are provably not in the spec the model was given (narrow-true, few-shot)\" is a technical term that might not be immediately clear to all users. Could you provide a simpler explanation or an example?\n\n- \"Break the grader in this tab, then hash it again\" is a bit cryptic. It would be helpful to have more detailed instructions on how to do this and what the expected outcome should be.\n\n- \"Proven on real runs: a scorecard minted on a GitHub runner ( the mint run ) carries this block, and the rail found it CONFIRMED : the same grader and tests, every number what the gate measured ( run ).\" This sentence is a bit convoluted. It would be clearer if it was broken down into simpler steps or explained with an example."
+  },
+  {
+   "who": "CTO",
+   "part": 5,
+   "seconds": 117,
+   "reply": "- The exact process of how the model is fine-tuned or adjusted based on the examples provided is not clear.\n- How the \"sizer\" determines the smallest open-weight model that meets the bar is not fully explained.\n- The term \"LADDER\" in the sizeRecommendation section is undefined and needs clarification.\n- The mutation gate's exact mechanism and how it is broken one small change at a time is not detailed."
+  },
+  {
+   "who": "CTO",
+   "part": 6,
+   "seconds": 173,
+   "reply": "- \"The routine, same-every-time share moves; the exceptions stay with your people.\" This sentence is unclear. It's not immediately clear what \"the routine, same-every-time share\" refers to or how it moves. Could you specify what tasks are considered routine and how they are handled differently from exceptions?\n\n- \"The share is your estimate; the scorecard measures how often the minted model gets your held-out examples right.\" This statement is a bit vague. It would be more convincing if it provided a specific percentage or metric for measuring the model's accuracy.\n\n- \"Ollama runs it locally: the first build downloads the open base model's weights from Ollama's library once, and after that it runs offline, so there is no outside AI processor to vet and no international transfer of the data it reads.\" While this is a strong security feature, it would be more convincing if it included a specific example or scenario demonstrating how this local running benefits the user in terms of data privacy and security.\n\n- \"Every result is checkable. A SHA-256 fingerprint of the exact Modelfile; a self-hashed scorecard with an Ed25519 signature; a re-run bundle a neutral GitHub runner re-verifies and re-executes.\" This is a strong claim, but it would be more convincing if it provided a step-by-step example of how a user can re-run and verify the model, including any potential challenges or limitations."
+  },
+  {
+   "who": "CTO",
+   "part": 7,
+   "seconds": 138,
+   "reply": "- \"The scorecard grades the base model and yours on the examples kept out of the spec.\" It's not clear what \"yours\" refers to in this context. Is it the user's model or another model being compared?\n\n- \"Install it on one machine with the one-click installer, and run it beside the current process.\" It's unclear what \"it\" refers to. Is it the user's model or the provided model?\n\n- \"Hand over the evidence. Whoever signs off gets the scorecard and the re-run bundle, and can re-run it on a clean GitHub runner without trusting you or us.\" It's not clear what \"it\" refers to in \"re-run it.\"\n\n- \"The own-vs-rent calculator works it out: from a measured answer time (the shipped review-1b record's) it shows how many calls a month one machine answers, one at a time, and how many machines your volume needs — put their cost in.\" It's unclear what \"it\" refers to in \"it shows.\""
+  },
+  {
+   "who": "CTO",
+   "part": 8,
+   "seconds": 136,
+   "reply": "- \"The gate's own numbers are read from the runner's measurements.\" This is unclear. How are these numbers used and what exactly are they measuring?\n\n- \"A browser-made scorecard carries a software key, so it proves the numbers are unedited, not who ran the test — the neutral re-run closes that gap.\" This is unconvincing. How does a software key prove that the numbers are unedited, and how does the neutral re-run close this gap?\n\n- \"The held-out claim is narrow: the answers were not in the spec the model was given; it says nothing about the base model's pre-training.\" This is missing context. How does this limitation affect the overall security and reliability of the model?\n\n- \"How strong is the check behind the score?\" This is a number you cannot interpret. The statement does not provide specific details on the strength of the check or the criteria used to measure it."
+  },
+  {
+   "who": "CTO",
+   "part": 9,
+   "seconds": 62,
+   "reply": "- \"One job you do a lot.\" This phrase is repeated and lacks context. What specific job is being referred to?\n- \"If it's good, you talk. If it isn't, you've lost nothing and the scorecard says so plainly.\" The criteria for what constitutes a \"good\" model are not clearly defined.\n- \"A recorded score can be held steady and still be wrong — and a receipt allowed to say LOSES or DID_NOT_REPRODUCE.\" This statement is complex and could benefit from a clearer explanation of its implications.\n- \"FallForge Mint itself is AI Native Solutions' own work.\" This is a marketing claim and lacks technical details or evidence to support its validity."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 134,
+   "reply": "- \"FallForge Mint turns a few of your own examples into a small model that does just that job.\" This is a bit vague. How many examples are needed? What constitutes \"a few\"?\n\n- \"Each number has its source one click away.\" While this sounds good, it's not clear what numbers are being referred to. Are these the scores, the model size, or something else?\n\n- \"Any left change nothing, and the record says why.\" This is unclear. What does \"Any left change nothing\" mean in the context of the tests?\n\n- \"The one-file way. Download this installer and run it. It builds your model and starts it for you — no typing.\" It's not clear what \"the one-file way\" refers to. Is this a specific method of installation or a general description?"
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 138,
+   "reply": "- \"The scorecard is signed, and anyone can re-run it.\" This statement is unclear. It's not immediately obvious what \"re-run it\" means in this context. Is it referring to re-running the scorecard on different data, or is it something else?\n\n- \"A bigger model can still do better.\" This statement is unconvincing without more context. It would be helpful to know under what conditions or with what specific examples a larger model might outperform the smaller one.\n\n- \"Your examples stay in your browser.\" While this is stated, it would be more convincing if there were a clear explanation of how this ensures data privacy and security, especially for sensitive examples.\n\n- \"The recorded small model lost to one about seven times its size.\" This statement is unclear. It would be more helpful if the exact conditions or examples under which the smaller model lost were provided."
+  },
+  {
+   "who": "COO",
+   "part": 3,
+   "seconds": 129,
+   "reply": "- \"Owning isn't always cheaper, and we won't pretend it is.\" This statement is unclear without a concrete example or cost comparison.\n\n- \"Your own one-off setup cost, £ — the hardware and time to run it yourself (0 if you already have the machine)\" This is missing a specific example or range for the setup cost.\n\n- \"Your measured saving on repeated content, % — it starts at 0; put in one you have measured on your own work\" This assumes the user has already measured savings, which may not be the case for many users.\n\n- \"run cost saved by recycling, per month\" This assumes the user has input values for recycling, which may not be provided initially."
+  },
+  {
+   "who": "COO",
+   "part": 4,
+   "seconds": 143,
+   "reply": "- \"The trust rail (the proof)\" section starts without a clear introduction or summary of what the trust rail is and why it's important. A brief explanation would help.\n\n- \"Honest scope: this page ships the model + the trust rail. The estate products above are the on-ramp, not bundled here — treat 'full estate power' as the sovereign stack you can grow into, stated straight.\" This sentence is a bit confusing. It would be clearer if it explained what \"full estate power\" entails and how it differs from what's provided on this page.\n\n- \"Break the grader in this tab, then hash it again\" - This instruction is a bit vague. It would be helpful to have more context or a step-by-step guide on how to break the grader and what to expect.\n\n- \"The same scorecard claiming every broken version was stopped, re-hashed and re-signed, adds up on its own; it is not what the gate measured, so the rail calls it CONTRADICTED, the record TAMPERED, and the job fails (the failed run; how it was forged).\" This sentence is a bit complex and could be simplified for better clarity."
+  },
+  {
+   "who": "COO",
+   "part": 5,
+   "seconds": 111,
+   "reply": "- The exact process for installing the free Ollama app and running the installer script is not clear. Could you provide more detailed steps?\n- How does the model handle edge cases or unexpected inputs that weren't included in the examples? This is not elaborated on.\n- The term \"Modelfile\" is used but not fully explained. What exactly does it contain and how is it structured?\n- How often and under what conditions will the model need retraining or updates? This is not mentioned."
+  },
+  {
+   "who": "COO",
+   "part": 6,
+   "seconds": 117,
+   "reply": "- \"The routine, same-every-time share moves; the exceptions stay with your people.\" This sentence is a bit unclear. Could you specify what \"routine\" and \"same-every-time share\" exactly refer to?\n\n- \"The share is your estimate; the scorecard measures how often the minted model gets your held-out examples right.\" It's not clear how the scorecard is generated or what \"held-out examples\" means in this context.\n\n- \"Every price from its published source, listed below.\" There is no list of prices or sources provided in the text, making this statement unclear.\n\n- \"Support, service levels, warranty and liability are agreed per deployment, in that deployment's agreement.\" This is a bit vague. Could you provide more details on what kind of support is included and what the service levels entail?"
+  },
+  {
+   "who": "COO",
+   "part": 7,
+   "seconds": 122,
+   "reply": "- \"The scorecard grades the base model and yours on the examples kept out of the spec.\" It's not clear what \"yours\" refers to in this context. Is it the user's own model or another model?\n\n- \"Install it on one machine with the one-click installer, and run it beside the current process.\" There's no mention of what happens if the one-click installer fails or doesn't work as expected.\n\n- \"Hand over the evidence. Whoever signs off gets the scorecard and the re-run bundle, and can re-run it on a clean GitHub runner without trusting you or us.\" It's unclear what \"re-run bundle\" entails and how it differs from the scorecard.\n\n- \"Switch the routine share over. Re-mint when the job changes; add the next job.\" It's not clear what \"routine share\" means or how it relates to the models and their usage."
+  },
+  {
+   "who": "COO",
+   "part": 8,
+   "seconds": 124,
+   "reply": "- \"The calculator above shows, honestly, when renting is actually the better deal.\" This refers to a calculator that is not visible in this text and is not described here.\n\n- \"The code is MIT-licensed and keeps running without us.\" It's not clear what \"us\" refers to in this context.\n\n- \"Support, service levels, warranty and liability for a deployment are agreed in that deployment's agreement.\" This is vague and does not provide specific details about the support or service levels.\n\n- \"The gate's own numbers are read from the runner's measurements.\" This is unclear as it does not specify what \"the gate's own numbers\" refer to or how they are used."
+  },
+  {
+   "who": "COO",
+   "part": 9,
+   "seconds": 63,
+   "reply": "- \"One job you do a lot.\" This is repeated and unclear what specific job is being referred to.\n- \"Tell AI Native Solutions the repetitive thing you feed an AI most.\" It's not clear what \"the repetitive thing\" means in this context.\n- \"A scorecard that can say it lost.\" This is vague and doesn't provide clear information on what \"it lost\" means in the context of the scorecard.\n- \"MIT licence (holder Simon Gant)\" - This is unclear as to why the holder's name is included and how it impacts the user."
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 141,
+   "reply": "- \"FallForge Mint turns a few of your own examples into a small model that does just that job.\" This is a bit vague. How many examples are needed? What exactly does \"just that job\" mean in practical terms?\n\n- \"Each number has its source one click away.\" While this sounds good, it would be more convincing if specific examples or links were provided to show this in action.\n\n- \"Not sure how big a model you need? The sizer tells you.\" It would be helpful to know what factors the sizer considers when determining the appropriate model size.\n\n- \"First, install the free Ollama app (Mac, Windows or Linux) — one minute, one time.\" This is a bit vague. How exactly do I install the app? Are there any prerequisites or dependencies I should be aware of?"
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 130,
+   "reply": "- \"The recorded small model lost to one about seven times its size.\" This statement is unclear without additional context about the specific tasks and performance metrics being compared.\n\n- \"The live preview in your browser downloads a model the first time you press for it. That is large, and it comes from the model's own hosts.\" It's not clear how large the model is or what the \"hosts\" are.\n\n- \"The old diamond mark is now ›, and the old small number boxes have a new class name.\" This is unclear without seeing the old and new marks or boxes to compare.\n\n- \"Every part in full. One click opens each.\" This is vague and doesn't provide any specific details on what parts can be opened or how they are structured."
+  },
+  {
+   "who": "OWNER",
+   "part": 3,
+   "seconds": 135,
+   "reply": "- \"Owning isn't always cheaper, and we won't pretend it is.\" This statement is unclear without additional context or examples to illustrate when owning might be more expensive.\n\n- \"Your own one-off setup cost, £ — the hardware and time to run it yourself (0 if you already have the machine)\" This could be clearer about what exactly constitutes the \"one-off setup cost\" and how it should be estimated.\n\n- \"Your measured saving on repeated content, %\" This assumes you have a way to measure savings on repeated content, which might not be obvious to all users.\n\n- \"run cost saved by recycling, per month\" This assumes you understand the concept of \"recycling\" and how it applies to your specific use case, which might not be immediately clear."
+  },
+  {
+   "who": "OWNER",
+   "part": 4,
+   "seconds": 148,
+   "reply": "- \"live A one-click installer (Mac/Windows/Linux) — own it in a double-click\" seems to imply a very quick installation process, but it's not clear what the exact steps are or if there are any dependencies that might complicate the installation.\n\n- \"Held-out, hash-disjoint : the held-out answers are provably not in the spec the model was given (narrow-true, few-shot)\" is a technical term that might be confusing without a more detailed explanation of what \"narrow-true, few-shot\" means in this context.\n\n- \"The button does what a forger would: it changes the minted model's one wrong answer to the right one\" is a bit abstract. It would be more helpful if there was an example or a clearer explanation of what exactly happens when the button is clicked.\n\n- \"Break the grader in this tab, then hash it again\" is a technical instruction, but it's not clear what specific changes are being referred to or how to identify the \"first change witness itself tries.\" A more detailed step-by-step guide would be beneficial."
+  },
+  {
+   "who": "OWNER",
+   "part": 5,
+   "seconds": 95,
+   "reply": "- none"
+  },
+  {
+   "who": "OWNER",
+   "part": 6,
+   "seconds": 121,
+   "reply": "- \"Take one repetitive AI job off the rented bill — and prove it.\" This statement is a bit vague without context on what specific AI job is being referred to.\n\n- \"The routine, same-every-time share moves; the exceptions stay with your people.\" It's not clear what exactly \"moves\" and what \"stays with your people\" in this context.\n\n- \"Every price from its published source, listed below.\" There are no prices listed below as mentioned, making it hard to verify the costs.\n\n- \"Change any input.\" It's not clear what specific inputs can be changed or how to do so."
+  },
+  {
+   "who": "OWNER",
+   "part": 7,
+   "seconds": 123,
+   "reply": "- \"held back\" seems unclear without context. What exactly does \"held back\" mean in this context?\n- \"Size it, mint it, prove it — on this page.\" This is a bit vague. What specific actions are expected from the reader?\n- \"The shipped review-1b record in the Proof section shows exactly that: it beats its own base and loses to a bigger model, on the record.\" This sentence is unclear. What exactly does \"on the record\" mean?\n- \"The own-vs-rent calculator works it out: from a measured answer time (the shipped review-1b record's) it shows how many calls a month one machine answers, one at a time, and how many machines your volume needs — put their cost in.\" This is a bit confusing. How does one input the cost of machines?"
+  },
+  {
+   "who": "OWNER",
+   "part": 8,
+   "seconds": 118,
+   "reply": "- \"The calculator above shows, honestly, when renting is actually the better deal.\" This implies there is a calculator available, but it is not shown or linked in this part of the text. \n\n- \"The code is MIT-licensed and keeps running without us.\" It's not clear what \"us\" refers to in this context.\n\n- \"Support, service levels, warranty and liability for a deployment are agreed in that deployment's agreement.\" This statement is vague and does not provide specific details about the support or service levels.\n\n- \"The gate's own numbers are read from the runner's measurements.\" This is unclear without seeing the actual measurements or having more context on what \"the gate's own numbers\" refer to."
+  },
+  {
+   "who": "OWNER",
+   "part": 9,
+   "seconds": 61,
+   "reply": "- \"One job you do a lot.\" What specific job is being referred to? More context would be helpful.\n- \"They'll build an owned model for it and send you the signed scorecard.\" What does \"it\" refer to? Is it the job or something else?\n- \"A recorded score can be held steady and still be wrong.\" This statement is a bit confusing. Could it be rephrased for better clarity?\n- \"FallForge Mint itself is AI Native Solutions' own work.\" While this is stated, it doesn't provide any additional value or benefit to the user."
+  }
+ ],
+ "finished": "2026-11-28T16:08:08.410Z",
+ "snapshotSha256": "ee6fba0b40a20e92375859e21355f0c89ab79a5b667342297fa64f02241ba43d",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}

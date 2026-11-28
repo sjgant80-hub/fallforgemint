@@ -1,0 +1,91 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "ee6fba0b40a20e92375859e21355f0c89ab79a5b667342297fa64f02241ba43d",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 9,
+ "readings": 36,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"A few of your own examples\": how many? (all four buyers)",
+   "why": "The opening now says a handful of your own worked examples, which is what the mint asks for."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Each number has its source one click away\" did not say how.",
+   "why": "The heading now says: press \"receipt\" under a number to open the file it comes from."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The sizer tells you\" did not say how it decides.",
+   "why": "Start here now says the sizer asks what the job is and how strict it must be, then names the smallest model that should do it."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Any left change nothing\" was unclear.",
+   "why": "The receipt now says the break left changes nothing in what the code does, and that the record says why."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Lost to one about seven times its size\": which model?",
+   "why": "It now names the model it lost to, read from the scorecard, and says it was on the same test questions."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"That is large\": how large is the live preview's download?",
+   "why": "It now says about 400 MB, once, from the model's own hosts."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Anyone can re-run it\" did not say where.",
+   "why": "The security card now says anyone can run the same test again on GitHub's machines and get the same score."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The old diamond mark ... a new class name\" made no sense to a buyer.",
+   "why": "It now says a diamond-shaped symbol is now › and an internal style name changed; no words changed."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Every part in full. One click opens each\" was vague.",
+   "why": "It now says every part of the old page is there in full: press a title to open it."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Terms inside the folded parts: Modelfile, deterministic, held-out, hash-disjoint, LADDER, the mutation gate, recycling, routine share, GEP.",
+   "why": "These are the old page's own words, kept word for word one click away, which the rebuild must not change. The plain version of each idea is in view above them."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Install the free Ollama app\" and the installer steps were not detailed enough.",
+   "why": "These are the old page's step-by-step instructions inside the mint box, kept as they were; they appear only after you mint, with a per-system tab for Mac, Windows and Linux."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Every price from its published source, listed below\": no prices were listed.",
+   "why": "The calculator draws its list of sourced figures when the page runs. The walk read the page as text."
+  },
+  {
+   "outcome": "not changed",
+   "point": "How the model is trained from the examples was not detailed.",
+   "why": "The page says it plainly in view: today the model is tuned by its instructions and examples, not by changing its weights."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Support, warranty and liability were not spelled out.",
+   "why": "Support is agreed per deployment, in each deployment's agreement, as the support panel says."
+  },
+  {
+   "outcome": "not changed",
+   "point": "The Konomi and GEP credit lines say nothing about the product.",
+   "why": "They are fixed credit lines, written as the estate's rules require."
+  }
+ ]
+}
