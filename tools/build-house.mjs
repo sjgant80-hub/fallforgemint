@@ -139,6 +139,13 @@ details.fold .legacy section h2.sec:first-of-type{position:absolute;width:1px;he
 .acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
 .acts .act p{margin:0;color:var(--soft)}
 ul.walk li{margin:.4em 0}
+.legacy .grid>*{min-width:0}
+.legacy #s_out table,.legacy #s_out td,.legacy #s_out th{overflow-wrap:anywhere}
+.legacy #s_out table{width:100%;table-layout:fixed}
+.legacy .proof-tbl{width:100%;table-layout:fixed}.legacy .proof-tbl td,.legacy .proof-tbl th{overflow-wrap:anywhere}
+.legacy .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.legacy .os-switch{flex-wrap:wrap;max-width:100%}
+@media(max-width:520px){.legacy .card.grid,.legacy .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
 `;
 // opening the page asks only this site; the in-browser model, when a visitor presses for it, loads from esm.run (its
 // code) and the model's own hosts (its weights), which is why scripts may come from esm.run and fetches may go to https:
