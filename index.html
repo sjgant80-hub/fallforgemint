@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.run https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>FallForge Mint · bring your task, walk out owning the model</title>
 <meta name="description" content="Paste one job you do a lot and a few worked examples. FallForge Mint builds you a real, private small model that does that job — a model you own and run on your own machine, not one you rent per token. Free to try in your browser. Nothing to sign up for." />
 <link rel="canonical" href="https://sjgant80-hub.github.io/fallforgemint/" />
@@ -13,9 +14,6 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a0f'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='20' fill='%23e07b3e' text-anchor='middle'%3E%E2%97%8A%3C/text%3E%3C/svg%3E" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,265 +56,369 @@
 }
 </script>
 <style>
-  :root{
-    --void:#0b0a0f; --panel:#15131c; --panel2:#1c1926; --line:#2a2733;
-    --ink:#ece7f2; --dim:#9b95a8; --forge:#e07b3e; --brass:#d9a441; --cream:#f4ecdf;
-    --good:#56b877; --bad:#e06a5f;
-    --serif:'Libre Baskerville',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-    --wrap:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--void);color:var(--ink);font-family:var(--sans);line-height:1.6;
-    background-image:radial-gradient(1200px 600px at 80% -10%, rgba(224,123,62,.10), transparent 60%),radial-gradient(900px 500px at -10% 10%, rgba(217,164,65,.06), transparent 55%);}
-  a{color:var(--forge);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
-  .glyph{color:var(--forge)}
-  header.site{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);background:rgba(11,10,15,.72);border-bottom:1px solid var(--line)}
-  header.site .wrap{display:flex;align-items:center;gap:18px;height:60px}
-  .brand{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:1.15rem;display:flex;align-items:center;gap:8px}
-  .brand .co{font-family:var(--sans);font-weight:500;color:var(--dim);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
-  nav.top{margin-left:auto;display:flex;gap:20px;font-size:.9rem}
-  nav.top a{color:var(--dim)}
-  nav.top a:hover{color:var(--ink);text-decoration:none}
-  /* below desktop width the section links stay, as one swipeable row under the brand (it scrolls inside itself, never the page) */
-  @media(max-width:1020px){
-    header.site .wrap{flex-wrap:wrap;height:auto;gap:4px 18px;padding-top:10px;padding-bottom:6px}
-    nav.top{margin-left:0;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    nav.top::-webkit-scrollbar{display:none}
-    nav.top a{flex:0 0 auto;padding:4px 0}
-    section[id]{scroll-margin-top:40px}
-  }
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--forge);margin-bottom:14px}
-  .hero h1{font-size:clamp(2.3rem,6vw,3.9rem)}
-  .hero .em{color:var(--forge);font-style:italic}
-  .lede{font-size:1.16rem;color:#cfc9db;max-width:60ch;margin:20px 0 0}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{font-family:var(--sans);font-weight:600;font-size:.98rem;border-radius:10px;padding:13px 22px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .06s ease, background .2s}
-  .btn:hover{text-decoration:none;transform:translateY(-1px)}
-  .btn.forge{background:var(--forge);color:#20120a;border-color:var(--forge)}
-  .btn.forge:hover{background:#ef8b4d}
-  .btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
-  .btn.ghost:hover{border-color:var(--forge);color:var(--forge)}
-  .btn.brass{background:var(--brass);color:#241c06;border-color:var(--brass)}
-  .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
-  h2.sec{font-size:clamp(1.7rem,4vw,2.5rem)}
-  .sub{color:var(--dim);margin-top:10px;max-width:62ch}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .grid{display:grid;gap:16px}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  @media(max-width:820px){.g3{grid-template-columns:1fr}}
-  .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g2{grid-template-columns:1fr}}
-  .rail-o{font-size:.88rem;color:var(--dim);line-height:1.5}
-  .card code{font-family:var(--mono);font-size:.85em;color:var(--cream)}
-  label.fld{display:block;font-size:.82rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
-  textarea,input[type=text],input[type=number]{width:100%;background:var(--void);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:var(--sans);font-size:.98rem;padding:11px 13px}
-  textarea{resize:vertical;min-height:64px;font-family:var(--mono);font-size:.9rem}
-  input:focus,textarea:focus{outline:none;border-color:var(--forge)}
-  .exrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:start;margin-bottom:10px}
-  .exrow .x{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:1.1rem;margin-top:22px}
-  .exrow .x:hover{border-color:var(--bad);color:var(--bad)}
-  @media(max-width:680px){.exrow{grid-template-columns:1fr}.exrow .x{margin-top:0;width:100%}}
-  pre.code{background:#08070b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;color:#d7d1e2;white-space:pre;line-height:1.5}
-  .cmd{background:#08070b;border:1px solid var(--line);border-left:3px solid var(--forge);border-radius:8px;padding:11px 14px;font-family:var(--mono);font-size:.86rem;color:var(--cream);overflow-x:auto;margin:8px 0}
-  .pill{display:inline-block;font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
-  .pill.good{color:var(--good);border-color:rgba(86,184,119,.5);background:rgba(86,184,119,.08)}
-  .pill.bad{color:var(--bad);border-color:rgba(224,106,95,.5);background:rgba(224,106,95,.08)}
-  .pill.brass{color:var(--brass);border-color:rgba(217,164,65,.5);background:rgba(217,164,65,.08)}
-  .muted{color:var(--dim)}
-  .fingerprint{font-family:var(--mono);font-size:.8rem;color:var(--brass);word-break:break-all}
-  .hidden{display:none}
-  .note{font-size:.86rem;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
-  .steps{counter-reset:step;list-style:none;padding:0;margin:18px 0 0}
-  .steps li{counter-increment:step;position:relative;padding:0 0 18px 46px;min-height:34px}
-  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--forge);color:var(--forge);font-family:var(--serif);display:flex;align-items:center;justify-content:center}
-  .steps li b{color:var(--cream)}
-  .price{display:flex;flex-direction:column;height:100%}
-  .price .amt{font-family:var(--serif);font-size:2rem;color:var(--cream);margin:6px 0}
-  .price ul{list-style:none;padding:0;margin:14px 0;flex:1}
-  .price li{padding:6px 0 6px 22px;position:relative;font-size:.94rem}
-  .price li::before{content:'◊';position:absolute;left:0;color:var(--forge)}
-  .price.feature{border-color:var(--forge);box-shadow:0 0 0 1px rgba(224,123,62,.25)}
-  details.faq{border-bottom:1px solid var(--line);padding:16px 0}
-  details.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.08rem;color:var(--cream);list-style:none}
-  details.faq summary::-webkit-details-marker{display:none}
-  details.faq summary::before{content:'+';color:var(--forge);margin-right:12px;font-family:var(--mono)}
-  details.faq[open] summary::before{content:'–'}
-  details.faq p{color:var(--dim);margin:12px 0 0}
-  .kv{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;margin:4px 0}
-  .kv b{color:var(--cream)}
-  footer{padding:40px 0;color:var(--dim);font-size:.88rem}
-  .calc-out{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-  @media(max-width:560px){.calc-out{grid-template-columns:1fr}}
-  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .stat .n{font-family:var(--serif);font-size:1.5rem;color:var(--cream)}
-  .stat .l{font-size:.76rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-  .progress{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
-  .progress > i{display:block;height:100%;width:0;background:var(--forge);transition:width .2s}
-  .live-out{background:#08070b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:52px;font-family:var(--mono);font-size:.9rem;color:var(--cream);white-space:pre-wrap}
-  .tmpl-row{display:flex;flex-wrap:wrap;gap:8px}
-  .tmpl{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 15px;font-size:.85rem;cursor:pointer;font-family:var(--sans);transition:border-color .15s,color .15s}
-  .tmpl:hover{border-color:var(--forge);color:var(--forge)}
-  table.proof-tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem}
-  table.proof-tbl th,table.proof-tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  table.proof-tbl th{color:var(--dim);text-transform:uppercase;letter-spacing:.04em;font-size:.72rem;font-weight:500}
-  table.proof-tbl td{font-family:var(--mono);font-size:.8rem;color:#d7d1e2}
-  table.proof-tbl .hit{color:var(--good)} table.proof-tbl .miss{color:var(--bad)}
-  .proof-verdict{font-family:var(--serif);font-size:1.15rem;padding:10px 16px;border-radius:10px;display:inline-block}
-  .os-switch{display:inline-flex;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-  .os-switch .os{background:transparent;color:var(--dim);border:none;border-right:1px solid var(--line);padding:9px 18px;font-size:.9rem;cursor:pointer;font-family:var(--sans)}
-  .os-switch .os:last-child{border-right:none}
-  .os-switch .os.on{background:var(--forge);color:#20120a;font-weight:600}
-  .own-panel{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
-  #osHowRun b, #osTerminal b{color:var(--cream)}
-  .dropzone{margin-top:14px;border:1.5px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--dim);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-  .dropzone:hover,.dropzone:focus{border-color:var(--forge);color:var(--ink);outline:none}
-  .dropzone.drag{border-color:var(--forge);background:rgba(224,123,62,.08);color:var(--cream)}
-  .dropzone b{color:var(--cream)}
-  .verdict-box{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
-  .verdict-box.good{border-color:rgba(86,184,119,.5);background:rgba(86,184,119,.08)}
-  .verdict-box.bad{border-color:rgba(224,106,95,.5);background:rgba(224,106,95,.08)}
-  .verdict-box .big{font-family:var(--serif);font-size:1.3rem}
-  .verdict-box .kvline{font-size:.86rem;color:var(--dim);margin-top:4px}
-  .verdict-box .kvline b{color:var(--cream)}
-  /* how it works · the traced flow */
-  .flow-wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
-  .flow-wrap > *{min-width:0}
-  @media(max-width:900px){.flow-wrap{grid-template-columns:minmax(0,1fr)}}
-  svg.flow{width:100%;height:auto;display:block}
-  svg.flow .box{fill:var(--panel);stroke:var(--line);stroke-width:1}
-  svg.flow .box.hot{stroke:var(--forge)}
-  svg.flow .box.ok{stroke:rgba(86,184,119,.6)}
-  svg.flow .box.bad{stroke:rgba(224,106,95,.7)}
-  svg.flow .n{fill:var(--forge);font-family:var(--serif);font-size:13px;font-weight:700}
-  svg.flow .t{fill:var(--cream);font-family:var(--sans);font-size:12.5px;font-weight:700}
-  svg.flow .v{fill:var(--ink);font-family:var(--mono);font-size:10.5px}
-  svg.flow .f{fill:var(--dim);font-family:var(--mono);font-size:9.5px}
-  svg.flow .arrow{stroke:var(--forge);stroke-width:1.4;fill:none}
-  svg.flow .head{fill:var(--forge)}
-  svg.flow .side{fill:var(--brass);font-family:var(--mono);font-size:9.5px}
-  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table.proof-tbl td.wrap{font-family:var(--sans);font-size:.85rem;white-space:normal}
-  table.proof-tbl td.num,table.proof-tbl th.num{text-align:right;white-space:nowrap}
-  table.proof-tbl tr.ownrow td{color:var(--cream);background:rgba(224,123,62,.07)}
-  /* blueprint + brochure */
-  .organ code{font-family:var(--mono);font-size:.82em;color:var(--cream)}
-  .organ .fns{font-family:var(--mono);font-size:.76rem;color:var(--dim);line-height:1.55}
-  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-  @media(max-width:820px){.roles{grid-template-columns:1fr}}
-  .role b{color:var(--cream);font-family:var(--serif);font-size:1.05rem}
-  .role p{margin:6px 0 0;color:#cfc9db;font-size:.93rem}
-  .costin{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-  .costhead{font-size:1.08rem;color:var(--ink);margin:18px 0 6px}
-  .costhead b{color:var(--cream)} .costhead .win{color:var(--good)}
-  ul.facts{list-style:none;padding:0;margin:10px 0 0}
-  ul.facts li{padding:6px 0 6px 22px;position:relative;font-size:.93rem;color:#cfc9db}
-  ul.facts li::before{content:'◊';position:absolute;left:0;color:var(--forge)}
-  ul.facts li b{color:var(--cream)}
-  ul.srcs{padding-left:18px;margin:10px 0 0;font-size:.85rem;color:var(--dim)}
-  ul.srcs li{margin:4px 0}
-  dl.risks{margin:10px 0 0}
-  dl.risks dt{font-family:var(--serif);color:var(--cream);margin-top:14px}
-  dl.risks dd{margin:4px 0 0;color:#cfc9db;font-size:.93rem}
-  .boardcase{border-color:var(--brass)}
-  .boardcase p{color:var(--ink);margin:8px 0 0}
-  .paper{max-width:74ch}
-  .paper h3{font-size:1.15rem;color:var(--cream);margin-top:26px}
-  .paper p{color:#cfc9db}
-  .paper .abstract{border-left:3px solid var(--forge);padding-left:14px;color:var(--ink)}
-  .live{color:var(--cream);font-family:var(--mono);font-size:.9em}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only (scope() from the house standard) */
+.legacy{--void:#0b0a0f; --panel:#15131c; --panel2:#1c1926; --line:#2a2733; --ink:#ece7f2; --dim:#9b95a8; --forge:#e07b3e; --brass:#d9a441; --cream:#f4ecdf; --good:#56b877; --bad:#e06a5f; --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --wrap:1080px;}
+.legacy a{color:var(--forge);text-decoration:none}
+.legacy a:hover{text-decoration:underline}
+.legacy .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.legacy h2,.legacy h3{font-family:var(--serif);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+.legacy .glyph{color:var(--forge)}
+.legacy .brand{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.legacy .brand .co{font-family:var(--sans);font-weight:500;color:var(--dim);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:1020px){.legacy section[id]{scroll-margin-top:40px}}
+.legacy section{padding:64px 0;border-bottom:1px solid var(--line)}
+.legacy .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--forge);margin-bottom:14px}
+.legacy .lede{font-size:1.16rem;color:#cfc9db;max-width:60ch;margin:20px 0 0}
+.legacy .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.legacy .btn{font-family:var(--sans);font-weight:600;font-size:.98rem;border-radius:10px;padding:13px 22px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .06s ease, background .2s}
+.legacy .btn:hover{text-decoration:none;transform:translateY(-1px)}
+.legacy .btn.forge{background:var(--forge);color:#20120a;border-color:var(--forge)}
+.legacy .btn.forge:hover{background:#ef8b4d}
+.legacy .btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.legacy .btn.ghost:hover{border-color:var(--forge);color:var(--forge)}
+.legacy .btn.brass{background:var(--brass);color:#241c06;border-color:var(--brass)}
+.legacy .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.legacy h2.sec{font-size:clamp(1.7rem,4vw,2.5rem)}
+.legacy .sub{color:var(--dim);margin-top:10px;max-width:62ch}
+.legacy .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.legacy .grid{display:grid;gap:16px}
+.legacy .g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.legacy .g3{grid-template-columns:1fr}}
+.legacy .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.legacy .g2{grid-template-columns:1fr}}
+.legacy .rail-o{font-size:.88rem;color:var(--dim);line-height:1.5}
+.legacy .card code{font-family:var(--mono);font-size:.85em;color:var(--cream)}
+.legacy label.fld{display:block;font-size:.82rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.legacy textarea,.legacy input[type=text],.legacy input[type=number]{width:100%;background:var(--void);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:var(--sans);font-size:.98rem;padding:11px 13px}
+.legacy textarea{resize:vertical;min-height:64px;font-family:var(--mono);font-size:.9rem}
+.legacy input:focus,.legacy textarea:focus{outline:none;border-color:var(--forge)}
+.legacy .exrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:start;margin-bottom:10px}
+.legacy .exrow .x{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:1.1rem;margin-top:22px}
+.legacy .exrow .x:hover{border-color:var(--bad);color:var(--bad)}
+@media(max-width:680px){.legacy .exrow{grid-template-columns:1fr}.legacy .exrow .x{margin-top:0;width:100%}}
+.legacy pre.code{background:#08070b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;color:#d7d1e2;white-space:pre;line-height:1.5}
+.legacy .cmd{background:#08070b;border:1px solid var(--line);border-left:3px solid var(--forge);border-radius:8px;padding:11px 14px;font-family:var(--mono);font-size:.86rem;color:var(--cream);overflow-x:auto;margin:8px 0}
+.legacy .pill{display:inline-block;font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.legacy .pill.good{color:var(--good);border-color:rgba(86,184,119,.5);background:rgba(86,184,119,.08)}
+.legacy .pill.bad{color:var(--bad);border-color:rgba(224,106,95,.5);background:rgba(224,106,95,.08)}
+.legacy .pill.brass{color:var(--brass);border-color:rgba(217,164,65,.5);background:rgba(217,164,65,.08)}
+.legacy .muted{color:var(--dim)}
+.legacy .fingerprint{font-family:var(--mono);font-size:.8rem;color:var(--brass);word-break:break-all}
+.legacy .hidden{display:none}
+.legacy .note{font-size:.86rem;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
+.legacy .steps{counter-reset:step;list-style:none;padding:0;margin:18px 0 0}
+.legacy .steps li{counter-increment:step;position:relative;padding:0 0 18px 46px;min-height:34px}
+.legacy .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--forge);color:var(--forge);font-family:var(--serif);display:flex;align-items:center;justify-content:center}
+.legacy .steps li b{color:var(--cream)}
+.legacy .price{display:flex;flex-direction:column;height:100%}
+.legacy .price .amt{font-family:var(--serif);font-size:2rem;color:var(--cream);margin:6px 0}
+.legacy .price ul{list-style:none;padding:0;margin:14px 0;flex:1}
+.legacy .price li{padding:6px 0 6px 22px;position:relative;font-size:.94rem}
+.legacy .price li::before{content:'›';position:absolute;left:0;color:var(--forge)}
+.legacy .price.feature{border-color:var(--forge);box-shadow:0 0 0 1px rgba(224,123,62,.25)}
+.legacy details.faq{border-bottom:1px solid var(--line);padding:16px 0}
+.legacy details.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.08rem;color:var(--cream);list-style:none}
+.legacy details.faq summary::-webkit-details-marker{display:none}
+.legacy details.faq summary::before{content:'+';color:var(--forge);margin-right:12px;font-family:var(--mono)}
+.legacy details.faq[open] summary::before{content:'–'}
+.legacy details.faq p{color:var(--dim);margin:12px 0 0}
+.legacy .kv{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;margin:4px 0}
+.legacy .kv b{color:var(--cream)}
+.legacy .calc-out{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(max-width:560px){.legacy .calc-out{grid-template-columns:1fr}}
+.legacy .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.legacy .stat .n{font-family:var(--serif);font-size:1.5rem;color:var(--cream)}
+.legacy .stat .l{font-size:.76rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.legacy .progress{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.legacy .progress > i{display:block;height:100%;width:0;background:var(--forge);transition:width .2s}
+.legacy .live-out{background:#08070b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:52px;font-family:var(--mono);font-size:.9rem;color:var(--cream);white-space:pre-wrap}
+.legacy .tmpl-row{display:flex;flex-wrap:wrap;gap:8px}
+.legacy .tmpl{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 15px;font-size:.85rem;cursor:pointer;font-family:var(--sans);transition:border-color .15s,color .15s}
+.legacy .tmpl:hover{border-color:var(--forge);color:var(--forge)}
+.legacy table.proof-tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem}
+.legacy table.proof-tbl th,.legacy table.proof-tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.legacy table.proof-tbl th{color:var(--dim);text-transform:uppercase;letter-spacing:.04em;font-size:.72rem;font-weight:500}
+.legacy table.proof-tbl td{font-family:var(--mono);font-size:.8rem;color:#d7d1e2}
+.legacy table.proof-tbl .hit{color:var(--good)}
+.legacy table.proof-tbl .miss{color:var(--bad)}
+.legacy .proof-verdict{font-family:var(--serif);font-size:1.15rem;padding:10px 16px;border-radius:10px;display:inline-block}
+.legacy .os-switch{display:inline-flex;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.legacy .os-switch .os{background:transparent;color:var(--dim);border:none;border-right:1px solid var(--line);padding:9px 18px;font-size:.9rem;cursor:pointer;font-family:var(--sans)}
+.legacy .os-switch .os:last-child{border-right:none}
+.legacy .os-switch .os.on{background:var(--forge);color:#20120a;font-weight:600}
+.legacy .own-panel{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
+#osHowRun b,#osTerminal b{color:var(--cream)}
+.legacy .dropzone{margin-top:14px;border:1.5px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--dim);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.legacy .dropzone:hover,.legacy .dropzone:focus{border-color:var(--forge);color:var(--ink);outline:none}
+.legacy .dropzone.drag{border-color:var(--forge);background:rgba(224,123,62,.08);color:var(--cream)}
+.legacy .dropzone b{color:var(--cream)}
+.legacy .verdict-box{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.legacy .verdict-box.good{border-color:rgba(86,184,119,.5);background:rgba(86,184,119,.08)}
+.legacy .verdict-box.bad{border-color:rgba(224,106,95,.5);background:rgba(224,106,95,.08)}
+.legacy .verdict-box .big{font-family:var(--serif);font-size:1.3rem}
+.legacy .verdict-box .kvline{font-size:.86rem;color:var(--dim);margin-top:4px}
+.legacy .verdict-box .kvline b{color:var(--cream)}
+.legacy .flow-wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.legacy .flow-wrap > *{min-width:0}
+@media(max-width:900px){.legacy .flow-wrap{grid-template-columns:minmax(0,1fr)}}
+.legacy svg.flow{width:100%;height:auto;display:block}
+.legacy svg.flow .box{fill:var(--panel);stroke:var(--line);stroke-width:1}
+.legacy svg.flow .box.hot{stroke:var(--forge)}
+.legacy svg.flow .box.ok{stroke:rgba(86,184,119,.6)}
+.legacy svg.flow .box.bad{stroke:rgba(224,106,95,.7)}
+.legacy svg.flow .n{fill:var(--forge);font-family:var(--serif);font-size:13px;font-weight:700}
+.legacy svg.flow .t{fill:var(--cream);font-family:var(--sans);font-size:12.5px;font-weight:700}
+.legacy svg.flow .v{fill:var(--ink);font-family:var(--mono);font-size:10.5px}
+.legacy svg.flow .f{fill:var(--dim);font-family:var(--mono);font-size:9.5px}
+.legacy svg.flow .arrow{stroke:var(--forge);stroke-width:1.4;fill:none}
+.legacy svg.flow .head{fill:var(--forge)}
+.legacy svg.flow .side{fill:var(--brass);font-family:var(--mono);font-size:9.5px}
+.legacy .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.legacy table.proof-tbl td.wrap{font-family:var(--sans);font-size:.85rem;white-space:normal}
+.legacy table.proof-tbl td.num,.legacy table.proof-tbl th.num{text-align:right;white-space:nowrap}
+.legacy table.proof-tbl tr.ownrow td{color:var(--cream);background:rgba(224,123,62,.07)}
+.legacy .organ code{font-family:var(--mono);font-size:.82em;color:var(--cream)}
+.legacy .organ .fns{font-family:var(--mono);font-size:.76rem;color:var(--dim);line-height:1.55}
+.legacy .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:820px){.legacy .roles{grid-template-columns:1fr}}
+.legacy .role b{color:var(--cream);font-family:var(--serif);font-size:1.05rem}
+.legacy .role p{margin:6px 0 0;color:#cfc9db;font-size:.93rem}
+.legacy .costin{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.legacy .costhead{font-size:1.08rem;color:var(--ink);margin:18px 0 6px}
+.legacy .costhead b{color:var(--cream)}
+.legacy .costhead .win{color:var(--good)}
+.legacy ul.facts{list-style:none;padding:0;margin:10px 0 0}
+.legacy ul.facts li{padding:6px 0 6px 22px;position:relative;font-size:.93rem;color:#cfc9db}
+.legacy ul.facts li::before{content:'›';position:absolute;left:0;color:var(--forge)}
+.legacy ul.facts li b{color:var(--cream)}
+.legacy ul.srcs{padding-left:18px;margin:10px 0 0;font-size:.85rem;color:var(--dim)}
+.legacy ul.srcs li{margin:4px 0}
+.legacy dl.risks{margin:10px 0 0}
+.legacy dl.risks dt{font-family:var(--serif);color:var(--cream);margin-top:14px}
+.legacy dl.risks dd{margin:4px 0 0;color:#cfc9db;font-size:.93rem}
+.legacy .boardcase{border-color:var(--brass)}
+.legacy .boardcase p{color:var(--ink);margin:8px 0 0}
+.legacy .paper{max-width:74ch}
+.legacy .paper h3{font-size:1.15rem;color:var(--cream);margin-top:26px}
+.legacy .paper p{color:#cfc9db}
+.legacy .paper .abstract{border-left:3px solid var(--forge);padding-left:14px;color:var(--ink)}
+.legacy .live{color:var(--cream);font-family:var(--mono);font-size:.9em}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 8px;padding:18px 0 4px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(174,190,203,.18);border-radius:999px;color:var(--soft);text-decoration:none;font:500 .88rem var(--mono,'JetBrains Mono',monospace)}
+.jump a:hover,.jump a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.glass .legacy section{padding:0;border:0}
+.glass .legacy .wrap{padding:0;max-width:none}
+.glass .legacy textarea,.glass .legacy input,.glass .legacy select{max-width:100%}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px;overflow-x:auto}
+details.fold .legacy section{padding:12px 0;border:0}
+details.fold .legacy .wrap{padding:0;max-width:none}
+details.fold .legacy section h2.sec:first-of-type{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.legacy .card,.legacy table{max-width:100%}
+.legacy .tbl,.legacy .table-wrap{overflow-x:auto}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <span class="brand"><span class="glyph">◊</span> FallForge Mint <span class="co">AI Native Solutions</span></span>
-  <nav class="top">
-    <a href="#start">Start here</a>
-    <a href="#mint">Mint one</a>
-    <a href="#verify">Proof</a>
-    <a href="#how">How it works</a>
-    <a href="#blueprint">Blueprint</a>
-    <a href="#business">For business</a>
-    <a href="#adopt">Adoption</a>
-    <a href="#paper">Paper</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-</div></header>
-
-<main>
-<!-- HERO -->
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">◊ Own the model · don't rent it</div>
-  <p class="note" style="margin:0 0 12px"><!-- ⟦LAUNCH⟧ --><b>Launched 28 September 2026</b> · <a href="https://github.com/sjgant80-hub/fallforgemint/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 release notes</a>, with a real CI-minted scorecard and the runs that re-check it<!-- ⟦/LAUNCH⟧ --></p>
-  <h1>Bring one job you do a lot.<br /><span class="em">Walk out owning the model that does it.</span></h1>
-  <p class="lede">You are renting a giant AI model by the token to do a small, repetitive job. FallForge Mint turns a few of your own examples into a <b>private model that does just that job</b> — one you own, run on your own machine, and never pay per use again. Try it free below. Nothing to sign up for. Your examples never leave your browser.</p>
-  <div class="cta-row">
-    <a class="btn forge" href="#mint">Mint my model — free →</a>
-    <a class="btn ghost" href="#verify">See the proof it's real</a>
-    <a class="btn ghost" href="https://www.ai-nativesolutions.com/explainer.html#film">▶ Watch the 90-second film</a>
+<main id="top">
+<section class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's records: cyan when it holds, red when it does not, kept in view."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Own the model. Do not rent it.</p>
+    <h1>Bring one job you do a lot. <em>Own the model that does it.</em></h1>
+    <p class="lede reveal">You pay a big AI model, by the word, to do one small job again and again. FallForge Mint turns a few of your own examples into a small model that does just that job. You keep it, and it runs on your own computer.</p>
   </div>
-  <p class="note">Honest about what this is: your model is <b>specialised</b> — built for the one job you give it, not a general chatbot. That's the point, and it's why it can be small, private and cheap.</p>
-</div></section>
+  <p class="facet" id="facet" aria-live="polite">review-1b beat the model it was made from · point at the crystal</p>
+</section>
 
-<!-- ELITE INSTRUCTIONS — the 4-step path, dead clear -->
-<section id="start"><div class="wrap">
-  <div class="eyebrow">Start here · 4 steps</div>
-  <h2 class="sec">Dump your job in. Walk out with a sized model and an honest scorecard.</h2>
-  <p class="sub">You don't need to know which model, or how big. That's the first thing this does for you — then it mints it, proves it on your own data, and hands you a signed receipt. All in your browser.</p>
-  <ol class="steps" style="margin-top:20px;max-width:74ch">
-    <li><b>Describe the job + your load.</b> Pick the kind of work, the answer shape, how strict it must be and where it'll run. <a href="#sizer">Size it below</a>.</li>
-    <li><b>Get a sized open-weight model.</b> You get the <b>smallest</b> model that should meet your bar — named, real, across the ladder from ~1B to ~200B — with the reasoning shown. Never an upsell.</li>
-    <li><b>Mint it + prove it on your data.</b> Turn a few real examples into a private model, then watch it try to beat the base on examples kept out of its spec. It can say it lost.</li>
-    <li><b>Own it, with a receipt.</b> Download a one-file model you run locally — plus a signed, re-runnable scorecard (the trust rail) you can hand your CFO.</li>
-  </ol>
-</div></section>
+<div class="wrap"><nav class="jump" aria-label="On this page"><a href="#start">Start here</a><a href="#mint">Mint one</a><a href="#verify">Proof</a><a href="#how">How it works</a><a href="#blueprint">Blueprint</a><a href="#business">For business</a><a href="#adopt">Adoption</a><a href="#paper">Paper</a><a href="#faq">FAQ</a></nav></div>
 
-<!-- SIZING ENGINE — company data in → sized open-weight recommendation out -->
-<section id="sizer"><div class="wrap">
-  <div class="eyebrow">The sizer · company data in, sized model out</div>
-  <h2 class="sec">Which open-weight model do you actually need?</h2>
-  <p class="sub">This tells you <b>which size is enough</b> — biased to the <b>smallest model that should clear your bar</b> (a 1B answer says 1B), with every factor shown. It's a starting point to mint and prove, not a benchmark.</p>
-
-  <div class="card grid" style="margin-top:22px;grid-template-columns:1fr 1fr;gap:22px">
-    <div>
-      <label class="fld" for="s_task">What kind of job is it?</label>
-      <select id="s_task"></select>
-      <label class="fld" style="margin-top:14px" for="s_shape">What shape is the answer?</label>
-      <select id="s_shape"></select>
-      <label class="fld" style="margin-top:14px" for="s_quality">How strict must it be?</label>
-      <select id="s_quality"></select>
-      <label class="fld" style="margin-top:14px" for="s_deploy">Where will it run?</label>
-      <select id="s_deploy"></select>
-      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-        <div>
-          <label class="fld" for="s_ctx">Context needed? (tokens, optional)</label>
-          <input type="number" id="s_ctx" placeholder="e.g. 4000" min="0" />
-        </div>
-        <div>
-          <label class="fld" for="s_ex">Examples you have? (optional)</label>
-          <input type="number" id="s_ex" placeholder="e.g. 12" min="0" />
-        </div>
-      </div>
-      <label class="fld" style="margin-top:14px;display:flex;align-items:center;gap:8px;cursor:pointer">
-        <input type="checkbox" id="s_reason" style="width:auto" /> Needs multi-step reasoning
-      </label>
-      <div class="cta-row" style="margin-top:18px">
-        <button class="btn forge" id="s_btn">◊ Size my model</button>
-      </div>
-    </div>
-    <div id="s_out" class="muted" style="align-self:start">
-      <p class="note" style="margin-top:0">Pick your job on the left and press <b>Size my model</b>. You'll get a named open-weight model, why that size, a second opinion to A/B, and a one-click hand-off to mint it.</p>
-    </div>
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from its own records. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">9</span><span class="was" style="font-size:.42em"> of 16</span></div><div class="lab">test questions the minted review-1b model got right, kept out of its own instructions. The model it was made from got 4. So it beat it.</div><a class="src" href="out/receipt-vs-base.json">receipt: the signed scorecard ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">9</span><span class="was" style="font-size:.42em"> of 16</span></div><div class="lab">the same small model against qwen2.5:7b, a model about seven times bigger, which got 11. It lost. Shown in red: the scorecard is allowed to say so.</div><a class="src" href="out/receipt-vs-qwen.json">receipt: the losing scorecard ↗</a></div><div class="stat reveal"><div class="n"><span class="now" data-gate="all.killed">…</span><span class="was" style="font-size:.42em"> of <span data-gate="all.mutants">…</span></span></div><div class="lab">planted breaks in its own code that its tests caught. Any left change nothing, and the record says why. Measured on GitHub's machines.</div><a class="src" href="facts.json">receipt: the test of the tests ↗</a></div></div>
   </div>
-  <p class="note" id="s_catalog"></p>
-</div></section>
+</section>
 
-<!-- THE WORKING MINT -->
-<section id="mint"><div class="wrap">
+<section class="pad alt" id="start-now">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Press one of the templates in the box below, or type your own job.</li>
+      <li>Paste a few examples of the job done right.</li>
+      <li>Press the button. You get a recipe for your own model, made here in your browser.</li>
+      <li>Run it on your computer with Ollama, and test it on examples you kept back.</li>
+    </ol>
+    <p class="sub reveal">Not sure how big a model you need? <a href="#sizer">The sizer</a> tells you. The full guide is in <a href="#start">Start here</a>, further down.</p>
+  </div>
+</section>
+
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, in your browser</p>
+    <div class="glass"><div class="legacy"><section id="mint"><div class="wrap">
   <div class="eyebrow">The mint</div>
   <h2 class="sec">Tell it the job. Show it a few examples. Get your model.</h2>
   <p class="sub">Type what you want the model to do, then paste a handful of real examples of the job done right. Press the button and you'll get a real model recipe you can run on your own computer. Everything happens in your browser.</p>
@@ -336,12 +438,13 @@
     <input type="text" id="base" value="llama3.2:1b" spellcheck="false" />
 
     <div class="cta-row" style="margin-top:22px">
-      <button class="btn forge" id="mintBtn">◊ Mint my model</button>
+      <button class="btn forge" id="mintBtn">› Mint my model</button>
       <button class="btn ghost" id="liveBtn">▸ Try it live in my browser first</button>
     </div>
     <p id="mintErr" class="pill bad hidden" style="margin-top:16px"></p>
   </div>
 
+<details class="fold after" id="mint-after"><summary>After you press: the live preview, your recipe, how to run it, and the test on your own examples</summary><div class="legacy">
   <!-- live preview -->
   <div id="liveWrap" class="card hidden" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -363,7 +466,7 @@
   <!-- mint result -->
   <div id="mintOut" class="card hidden" style="margin-top:16px;border-color:var(--forge)">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h3 style="font-size:1.25rem;color:var(--cream)">◊ Your model recipe is ready</h3>
+      <h3 style="font-size:1.25rem;color:var(--cream)">› Your model recipe is ready</h3>
       <span class="pill good">built in your browser</span>
     </div>
     <p class="kv" style="margin-top:10px">Fingerprint (a unique ID for these exact bytes): <span class="fingerprint" id="fp"></span></p>
@@ -405,7 +508,7 @@
   <!-- prove it on THEIR data -->
   <div id="proveWrap" class="card hidden" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h3 style="font-size:1.25rem;color:var(--cream)">◊ Prove it beats the base — on your own examples</h3>
+      <h3 style="font-size:1.25rem;color:var(--cream)">› Prove it beats the base — on your own examples</h3>
       <span class="pill brass">live · in your browser</span>
     </div>
     <p class="muted" style="font-size:.92rem;margin-top:8px">This holds back one or two of your examples, then runs the plain base model and your minted model on them — examples that weren't in your model's spec — and grades both against your correct answers. It can, and sometimes will, say your model tied or lost. That's the honesty that makes the win mean something.</p>
@@ -420,7 +523,7 @@
   <!-- auto-improve (spec-refinement loop) -->
   <div id="tuneWrap" class="card hidden" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h3 style="font-size:1.25rem;color:var(--cream)">◊ Auto-improve — try a few versions, keep the best</h3>
+      <h3 style="font-size:1.25rem;color:var(--cream)">› Auto-improve — try a few versions, keep the best</h3>
       <span class="pill brass">live · in your browser</span>
     </div>
     <p class="muted" style="font-size:.92rem;margin-top:8px">This tries a few honest variations of your model — how many of your examples to include, and a strict “answer in exactly this format” rule — and measures each one on examples it held back. It keeps whichever scores best, and tells you plainly when nothing beats what you already have.</p>
@@ -431,19 +534,130 @@
     <div class="muted wl-progtxt" style="font-size:.82rem"></div>
     <div id="tuneOut" style="margin-top:14px"></div>
   </div>
-</div></section>
+</div></details>
+</div></section></div></div>
+  </div>
+</section>
 
-<!-- VERIFY -->
-<section id="verify"><div class="wrap">
+<section class="pad" id="parts">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Small files, one job each. <b>The two that do the sums are tested by breaking them.</b></h2>
+    <div class="stack reveal"><div class="srow" title="kernel.mjs"><div class="d">01</div><div class="nm"><b>The mint and the scorecard</b><span>sizes the model, writes its recipe, grades its answers and checks the signed receipt</span><span class="tag cy"><span data-gate="kernel.mjs.killed">…</span> of <span data-gate="kernel.mjs.mutants">…</span> breaks caught</span><span class="tag"><span data-gate="kernel.mjs.tests">…</span> tests</span></div></div><div class="srow" title="costcase.mjs"><div class="d">02</div><div class="nm"><b>The cost case</b><span>works out owning against renting from the sourced prices in the repository</span><span class="tag cy"><span data-gate="costcase.mjs.killed">…</span> of <span data-gate="costcase.mjs.mutants">…</span> breaks caught</span><span class="tag"><span data-gate="costcase.mjs.tests">…</span> tests</span></div></div><div class="srow" title="make-page.mjs"><div class="d">03</div><div class="nm"><b>The page builder</b><span>puts the checked code and records into this page, so the page runs what was checked</span><span class="tag">checked on every push: the page must equal its build</span></div></div><div class="srow" title="tools/page-gate.mjs"><div class="d">04</div><div class="nm"><b>The page check</b><span>checks the page explains itself, has no dead links and names no price</span><span class="tag">runs on every push</span></div></div><div class="srow" title="tools/rerun.mjs"><div class="d">05</div><div class="nm"><b>The re-run</b><span>lets anyone re-run the scorecard on a neutral machine instead of trusting it</span><span class="tag">run by its own workflow</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">One job off the rented bill. <b>Something for each role.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Chief executive</b><p>One repeated AI job moves off a rented bill onto a model you own, with a scorecard that can say it lost.</p></div><div class="act reveal"><b>Finance</b><p>The cost case compares owning with renting from sourced prices and your own numbers. <a href="#calc">Work it out for your job</a>.</p></div><div class="act reveal"><b>Operations</b><p>The model runs on your own machine. It keeps working when a supplier changes its prices or its rules.</p></div><div class="act reveal"><b>Technology</b><p>One small file you run with Ollama. The page runs the same code the tests check.</p></div><div class="act reveal"><b>Security</b><p>Your examples never leave your browser. The scorecard is signed, and anyone can re-run it.</p></div><div class="act reveal"><b>The teams</b><p>Paste a few examples of the job done right. Press one button. Run the result on your laptop.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>Your model is made for one job. It is not a general chatbot.</p>
+      <p>Today it is tuned by its instructions and examples, not by changing the model's weights.</p>
+      <p>A scorecard is a measurement on one set of test questions. It is not a promise about every question.</p>
+      <p>The recorded scorecards are for one job, code review, with 16 test questions.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>A few examples make a weak model. If your examples are poor, the scorecard will say it lost. That is the point of it.</p>
+      <p>A bigger model can still do better. The recorded small model lost to one about seven times its size.</p>
+      <p>The live preview in your browser downloads a model the first time you press for it. That is large, and it comes from the model's own hosts.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>Your examples stay in your browser. Opening this page asks no other site for anything.</p>
+      <p>The model you make is yours. It runs on your own machine. The code is open under the MIT licence.</p>
+      <p>It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
+      <p>The old page loaded its fonts from Google. It now uses fonts kept in this repository, so opening it contacts no other site.</p>
+      <p>Two marks were renamed: the old diamond mark is now ›, and the old small number boxes have a new class name. No words changed.</p>
+      <p>The page script, the checked code and the records were not changed.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>No buyer walk is recorded for this version of the page yet.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="full">
+  <div class="wrap">
+    <p class="kline reveal">Every detail is still here</p>
+    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+<details class="fold" id="fold-hero"><summary>The original introduction</summary><div class="legacy"><section class="was-hero"><div class="wrap">
+  <div class="eyebrow">› Own the model · don't rent it</div>
+  <p class="note" style="margin:0 0 12px"><!-- ⟦LAUNCH⟧ --><b>Launched 28 September 2026</b> · <a href="https://github.com/sjgant80-hub/fallforgemint/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 release notes</a>, with a real CI-minted scorecard and the runs that re-check it<!-- ⟦/LAUNCH⟧ --></p>
+  <p class="was-h1"><b>Bring one job you do a lot.<br /><span class="em">Walk out owning the model that does it.</span></b></p>
+  <p class="lede">You are renting a giant AI model by the token to do a small, repetitive job. FallForge Mint turns a few of your own examples into a <b>private model that does just that job</b> — one you own, run on your own machine, and never pay per use again. Try it free below. Nothing to sign up for. Your examples never leave your browser.</p>
+  <div class="cta-row">
+    <a class="btn forge" href="#mint">Mint my model — free →</a>
+    <a class="btn ghost" href="#verify">See the proof it's real</a>
+    <a class="btn ghost" href="https://www.ai-nativesolutions.com/explainer.html#film">▶ Watch the 90-second film</a>
+  </div>
+  <p class="note">Honest about what this is: your model is <b>specialised</b> — built for the one job you give it, not a general chatbot. That's the point, and it's why it can be small, private and cheap.</p>
+</div></section></div></details>
+<details class="fold" id="fold-start"><summary>Dump your job in. Walk out with a sized model and an honest scorecard.</summary><div class="legacy"><section id="start"><div class="wrap">
+  <div class="eyebrow">Start here · 4 steps</div>
+  <h2 class="sec">Dump your job in. Walk out with a sized model and an honest scorecard.</h2>
+  <p class="sub">You don't need to know which model, or how big. That's the first thing this does for you — then it mints it, proves it on your own data, and hands you a signed receipt. All in your browser.</p>
+  <ol class="steps" style="margin-top:20px;max-width:74ch">
+    <li><b>Describe the job + your load.</b> Pick the kind of work, the answer shape, how strict it must be and where it'll run. <a href="#sizer">Size it below</a>.</li>
+    <li><b>Get a sized open-weight model.</b> You get the <b>smallest</b> model that should meet your bar — named, real, across the ladder from ~1B to ~200B — with the reasoning shown. Never an upsell.</li>
+    <li><b>Mint it + prove it on your data.</b> Turn a few real examples into a private model, then watch it try to beat the base on examples kept out of its spec. It can say it lost.</li>
+    <li><b>Own it, with a receipt.</b> Download a one-file model you run locally — plus a signed, re-runnable scorecard (the trust rail) you can hand your CFO.</li>
+  </ol>
+</div></section></div></details>
+<details class="fold" id="fold-sizer"><summary>Which open-weight model do you actually need?</summary><div class="legacy"><section id="sizer"><div class="wrap">
+  <div class="eyebrow">The sizer · company data in, sized model out</div>
+  <h2 class="sec">Which open-weight model do you actually need?</h2>
+  <p class="sub">This tells you <b>which size is enough</b> — biased to the <b>smallest model that should clear your bar</b> (a 1B answer says 1B), with every factor shown. It's a starting point to mint and prove, not a benchmark.</p>
+
+  <div class="card grid" style="margin-top:22px;grid-template-columns:1fr 1fr;gap:22px">
+    <div>
+      <label class="fld" for="s_task">What kind of job is it?</label>
+      <select id="s_task"></select>
+      <label class="fld" style="margin-top:14px" for="s_shape">What shape is the answer?</label>
+      <select id="s_shape"></select>
+      <label class="fld" style="margin-top:14px" for="s_quality">How strict must it be?</label>
+      <select id="s_quality"></select>
+      <label class="fld" style="margin-top:14px" for="s_deploy">Where will it run?</label>
+      <select id="s_deploy"></select>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+        <div>
+          <label class="fld" for="s_ctx">Context needed? (tokens, optional)</label>
+          <input type="number" id="s_ctx" placeholder="e.g. 4000" min="0" />
+        </div>
+        <div>
+          <label class="fld" for="s_ex">Examples you have? (optional)</label>
+          <input type="number" id="s_ex" placeholder="e.g. 12" min="0" />
+        </div>
+      </div>
+      <label class="fld" style="margin-top:14px;display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="s_reason" style="width:auto" /> Needs multi-step reasoning
+      </label>
+      <div class="cta-row" style="margin-top:18px">
+        <button class="btn forge" id="s_btn">› Size my model</button>
+      </div>
+    </div>
+    <div id="s_out" class="muted" style="align-self:start">
+      <p class="note" style="margin-top:0">Pick your job on the left and press <b>Size my model</b>. You'll get a named open-weight model, why that size, a second opinion to A/B, and a one-click hand-off to mint it.</p>
+    </div>
+  </div>
+  <p class="note" id="s_catalog"></p>
+</div></section></div></details>
+<details class="fold" id="fold-verify"><summary>Don't trust us — check the maths yourself.</summary><div class="legacy"><section id="verify"><div class="wrap">
   <div class="eyebrow">Proof, not promises</div>
   <h2 class="sec">Don't trust us — check the maths yourself.</h2>
   <p class="sub">When we mint a model for you, the result comes with a signed receipt that carries its own proof. Here's a real one from a model we minted, called <b>review-1b</b>. Press the buttons — the check runs in your browser, on the real signed record below.</p>
 
   <div class="card" style="margin-top:22px">
     <div class="grid g3">
-      <div class="stat"><div class="n" id="vNode">review-1b</div><div class="l">the minted model</div></div>
-      <div class="stat"><div class="n" style="color:var(--good)" id="vBeats">—</div><div class="l" id="vBeatsL">vs its own starting model — passed its gate</div></div>
-      <div class="stat"><div class="n" style="color:var(--bad)" id="vLoses">—</div><div class="l" id="vLosesL">vs a bigger model — shown honestly</div></div>
+      <div class="was-stat"><div class="n" id="vNode">review-1b</div><div class="l">the minted model</div></div>
+      <div class="was-stat"><div class="n" style="color:var(--good)" id="vBeats">—</div><div class="l" id="vBeatsL">vs its own starting model — passed its gate</div></div>
+      <div class="was-stat"><div class="n" style="color:var(--bad)" id="vLoses">—</div><div class="l" id="vLosesL">vs a bigger model — shown honestly</div></div>
     </div>
     <p class="muted" style="font-size:.9rem;margin-top:14px">That second line is the point: the receipt is allowed to say the model <b>lost</b>. A measurement you can't fail isn't a measurement.</p>
 
@@ -459,7 +673,7 @@
 
   <!-- verify a scorecard someone sent you -->
   <div class="card" style="margin-top:16px">
-    <h3 style="font-size:1.25rem;color:var(--cream)">◊ Someone sent you a scorecard? Check it's genuine.</h3>
+    <h3 style="font-size:1.25rem;color:var(--cream)">› Someone sent you a scorecard? Check it's genuine.</h3>
     <p class="muted" style="font-size:.92rem;margin-top:8px">If someone gives you a <b>scorecard-….json</b> from FallForge Mint, drop it here. This checks — entirely in your browser, nothing uploaded — that nobody changed the numbers since it was issued, and that its signature matches.</p>
     <div id="dropZone" class="dropzone" tabindex="0" role="button">
       <span class="dz-idle">⤓ Drop a <b>scorecard-….json</b> or <b>rerun-bundle-….json</b> here, or click to choose a file</span>
@@ -475,7 +689,7 @@
 
   <!-- the CI re-run rail -->
   <div class="card" id="rerun" style="margin-top:16px">
-    <h3 style="font-size:1.25rem;color:var(--cream)">◊ Re-run it in CI — a neutral machine, in the open</h3>
+    <h3 style="font-size:1.25rem;color:var(--cream)">› Re-run it in CI — a neutral machine, in the open</h3>
     <p class="muted" style="font-size:.92rem;margin-top:8px">A scorecard proves nobody edited the numbers. The re-run rail goes one step further: a clean GitHub runner rebuilds the model from its recipe, runs every held-out example through the base model and the minted one <b>again</b>, and checks the result against the signed record. If the scorecard says a CI run minted it, the rail looks that run up on GitHub and checks it made this exact scorecard, so a forgery that borrows a genuine run's link fails. Anyone can run it. No account with us, and no need to trust us.</p>
     <ol class="steps" style="max-width:74ch">
       <li><b>Get the bundle.</b> After <a href="#mint">Prove it</a>, download the signed scorecard, then <b>Download re-run bundle</b>. It holds the receipt, the recipe and the held-out rows.</li>
@@ -492,10 +706,8 @@
     <p class="muted" style="font-size:.9rem;margin-top:14px"><b>Proven both ways, on real runs:</b> <!-- ⟦RAIL-RUNS⟧ -->the proof scorecard was minted on a GitHub runner (<a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36431565425" target="_blank" rel="noopener">the mint run</a>). Untouched, its link is <b>BOUND</b> — the run it names made this exact scorecard — and it is <b>REPRODUCED</b>: <a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36439560027" target="_blank" rel="noopener">here</a>, and <a href="https://github.com/sjgant80-hub/fallforgemint-rerun/actions/runs/36439663756" target="_blank" rel="noopener">from the template</a>. One minted through the template binds too: <a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36440212447" target="_blank" rel="noopener">run</a>. Forged with care — the wrong answer rewritten, every hash recomputed, re-signed, the genuine run's link kept — every number recomputes, but the run it names made a different scorecard, so it is <b>TAMPERED</b> and the job fails: <a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36439573329" target="_blank" rel="noopener">the failed run</a>. The same forgery without the link is caught by re-running it, <b>DID NOT REPRODUCE</b>: <a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36439586892" target="_blank" rel="noopener">run</a>. An edited hit count is <b>TAMPERED</b>: <a href="https://github.com/sjgant80-hub/fallforgemint/actions/runs/36439601785" target="_blank" rel="noopener">run</a>. The 90-day expiry path has not happened on a real run yet; the first proof artifact expires on 2026-12-27.<!-- ⟦/RAIL-RUNS⟧ --></p>
     <p class="note">What it shows, and what it doesn't: every recorded number is recomputed from the bundle, and the held-out set is run again on that runner. A small model on a CPU is not bit-exact across chip types, so a borderline answer can flip between runners; the rail fails that record and shows you the row. GitHub keeps a run's upload for about 90 days; after that the rail can confirm only that the named run was the rail and was running when the scorecard was stamped, not that it made this exact one, and it says so. It does not attest the machine that made the original, and it says nothing about what the base model saw in its own training. A scorecard made in your browser is re-run on Ollama's build of the same model (qwen2.5:0.5b) — a different runtime and quantisation — so its test is AGREES, not an exact match.</p>
   </div>
-</div></section>
-
-<!-- OWN VS RENT CALCULATOR -->
-<section id="calc"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-calc"><summary>Own vs rent — see which actually wins for you.</summary><div class="legacy"><section id="calc"><div class="wrap">
   <div class="eyebrow">Your real numbers</div>
   <h2 class="sec">Own vs rent — see which actually wins for you.</h2>
   <p class="sub">Owning isn't always cheaper, and we won't pretend it is. Put your real numbers in and this tells you the truth — including when you should just keep renting.</p>
@@ -527,23 +739,21 @@
     <div>
       <div id="verdictBadge" class="pill brass" style="font-size:.9rem">—</div>
       <div class="calc-out">
-        <div class="stat"><div class="n" id="o_rentmo">—</div><div class="l">renting, per month</div></div>
-        <div class="stat"><div class="n" id="o_rentyr">—</div><div class="l">renting, per year</div></div>
-        <div class="stat"><div class="n" id="o_own1">—</div><div class="l">owning, year one (your setup + running)</div></div>
-        <div class="stat"><div class="n" id="o_save">—</div><div class="l">saved in year one</div></div>
-        <div class="stat"><div class="n" id="o_be">—</div><div class="l">months to pay back your setup cost</div></div>
-        <div class="stat"><div class="n" id="o_runsaved">—</div><div class="l">run cost saved by recycling, per month</div></div>
-        <div class="stat"><div class="n" id="o_tok">—</div><div class="l">tokens a month</div></div>
-        <div class="stat"><div class="n" id="o_cap">—</div><div class="l">calls a month one machine answers, flat out</div></div>
+        <div class="was-stat"><div class="n" id="o_rentmo">—</div><div class="l">renting, per month</div></div>
+        <div class="was-stat"><div class="n" id="o_rentyr">—</div><div class="l">renting, per year</div></div>
+        <div class="was-stat"><div class="n" id="o_own1">—</div><div class="l">owning, year one (your setup + running)</div></div>
+        <div class="was-stat"><div class="n" id="o_save">—</div><div class="l">saved in year one</div></div>
+        <div class="was-stat"><div class="n" id="o_be">—</div><div class="l">months to pay back your setup cost</div></div>
+        <div class="was-stat"><div class="n" id="o_runsaved">—</div><div class="l">run cost saved by recycling, per month</div></div>
+        <div class="was-stat"><div class="n" id="o_tok">—</div><div class="l">tokens a month</div></div>
+        <div class="was-stat"><div class="n" id="o_cap">—</div><div class="l">calls a month one machine answers, flat out</div></div>
       </div>
       <p id="calcMsg" class="note"></p>
       <p id="capNote" class="note"></p>
     </div>
   </div>
-</div></section>
-
-<!-- EVERYTHING YOU GET -->
-<section id="get"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-get"><summary>What you walk away with — and what it plugs into.</summary><div class="legacy"><section id="get"><div class="wrap">
   <div class="eyebrow">Everything you get</div>
   <h2 class="sec">What you walk away with — and what it plugs into.</h2>
   <p class="sub">The honest, full list. Everything marked <span class="pill good" style="font-size:.72rem">live</span> works on this page today. No magic, no "full estate power" hand-waving.</p>
@@ -582,10 +792,8 @@
       <p class="note" style="margin-top:6px">Honest scope: this page ships the model + the trust rail. The estate products above are the on-ramp, not bundled here — treat "full estate power" as the sovereign stack you can grow into, stated straight.</p>
     </div>
   </div>
-</div></section>
-
-<!-- HOW IT WORKS — the real flow, traced live from a scorecard minted on a GitHub runner -->
-<section id="how"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-how"><summary>One job, from your examples to a scorecard anyone can re-run.</summary><div class="legacy"><section id="how"><div class="wrap">
   <div class="eyebrow">How it works · traced from a real run</div>
   <h2 class="sec">One job, from your examples to a scorecard anyone can re-run.</h2>
   <p class="sub">This diagram is not a drawing of the idea. It is filled in, as you load the page, from a real scorecard minted on a GitHub runner — the same file the re-run rail is proven on — and your browser re-checks every number in it with the same code the mutation gate tests. Change one recorded answer below and watch the check fail.</p>
@@ -613,7 +821,7 @@
     </div>
     <div>
       <div class="card">
-        <h3 style="font-size:1.15rem;color:var(--cream)">◊ The trace, check by check</h3>
+        <h3 style="font-size:1.15rem;color:var(--cream)">› The trace, check by check</h3>
         <p class="muted" style="font-size:.9rem;margin-top:6px" id="hwHead">Re-checking the CI-minted scorecard in your browser…</p>
         <div class="tbl-scroll"><table class="proof-tbl" id="hwChecks"><thead><tr><th>Check</th><th>What is recomputed</th><th>Result</th></tr></thead><tbody></tbody></table></div>
         <div class="cta-row" style="margin-top:14px">
@@ -623,12 +831,12 @@
         <p class="note" id="hwForgeNote">The button does what a forger would: it changes the minted model's one wrong answer to the right one. The page does not re-hash it — the rail's proof shows a forger who does is still caught, on the CI run's link and on re-execution.</p>
       </div>
       <div class="card" style="margin-top:16px">
-        <h3 style="font-size:1.15rem;color:var(--cream)">◊ The held-out examples, as graded</h3>
+        <h3 style="font-size:1.15rem;color:var(--cream)">› The held-out examples, as graded</h3>
         <p class="muted" style="font-size:.9rem;margin-top:6px">Kept out of the model's spec, run through the plain base model and the minted one, graded against the right answer.</p>
         <div class="tbl-scroll"><table class="proof-tbl" id="hwRows"><thead><tr><th>Input</th><th>Right answer</th><th>Base</th><th>Minted</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="card" style="margin-top:16px" id="gate">
-        <h3 style="font-size:1.15rem;color:var(--cream)">◊ The number inside the check</h3>
+        <h3 style="font-size:1.15rem;color:var(--cream)">› The number inside the check</h3>
         <p class="muted" style="font-size:.9rem;margin-top:6px">A signed scorecard proves nobody edited its numbers. It does not say whether the check that produced them could tell a bad answer from a good one. So the grader is broken on purpose, one small change at a time, on GitHub's runner, by witness (an open-source mutation-testing tool, pinned at v0.6), and its tests are run against every broken version. Each scorecard carries how many they caught, in its <code>gate</code> field. This bounds the faults that were tried, not every fault there could be.</p>
         <p style="margin-top:10px" id="gateHead">Hashing the grader running in this tab…</p>
         <p style="margin-top:8px" id="gateNums"></p>
@@ -653,10 +861,8 @@
     <li><b>You own it.</b> Install the free Ollama app and run the one-file installer (or paste two lines). A private model that does your job now lives on your own computer — no per-use charge, working with the internet switched off.</li>
     <li><b>Whoever signs off can check it without trusting you or us.</b> They drop the scorecard into the Proof section, or re-run the bundle on a clean GitHub runner.</li>
   </ol>
-</div></section>
-
-<!-- BLUEPRINT — organ by organ, with the gate's own measured numbers -->
-<section id="blueprint"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-blueprint"><summary>Every part, what it does, and how it's checked.</summary><div class="legacy"><section id="blueprint"><div class="wrap">
   <div class="eyebrow">The blueprint · how it's built</div>
   <h2 class="sec">Every part, what it does, and how it's checked.</h2>
   <p class="sub">FallForge Mint is one page, two gated kernels, a sourced data file and two CI workflows. The test counts and mutation scores below are not typed in: the gate measures them on GitHub's runner on every push, writes them to <code>facts.json</code>, fails if the committed copy differs, and this page reads that file.</p>
@@ -698,10 +904,8 @@
         <td class="wrap">Re-verified by the gate on every push.</td></tr>
     </tbody>
   </table></div>
-</div></section>
-
-<!-- FOR BUSINESS — the brochure -->
-<section id="business"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-business"><summary>Take one repetitive AI job off the rented bill — and prove it.</summary><div class="legacy"><section id="business"><div class="wrap">
   <div class="eyebrow">For business</div>
   <h2 class="sec">Take one repetitive AI job off the rented bill — and prove it.</h2>
   <p class="sub">FallForge Mint turns one narrow, repeated job into a small model your company owns and runs on its own machines, and hands whoever signs it off a scorecard measured on your own examples that anyone can re-run. No seats, no per-call meter, nothing leaving the building.</p>
@@ -716,7 +920,7 @@
   </div>
 
   <div class="card" style="margin-top:18px" id="cost">
-    <h3 style="font-size:1.2rem;color:var(--cream)">◊ What one job costs you now — and what owning it would</h3>
+    <h3 style="font-size:1.2rem;color:var(--cream)">› What one job costs you now — and what owning it would</h3>
     <p class="muted" style="font-size:.92rem;margin-top:6px">Your numbers, a stated method. Staff time at the UK median wage with no on-costs added — a floor, not a top end. Inflation on every later year. Every price from its published source, listed below. Change any input.</p>
     <div class="costin" style="margin-top:14px">
       <div><label class="fld" for="cc_hours">Staff hours a week spent on this job</label><input type="number" id="cc_hours" min="0" max="168" step="1" /></div>
@@ -733,7 +937,7 @@
   </div>
 
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3 style="font-size:1.1rem;color:var(--cream)">◊ Security and data protection</h3>
+    <div class="card"><h3 style="font-size:1.1rem;color:var(--cream)">› Security and data protection</h3>
       <ul class="facts">
         <li><b>Nothing you type leaves your device.</b> The mint, the proof grading and the scorecard all run in your browser; there is no server behind this page to receive your task or examples. Data protection by design (UK GDPR Article 25).</li>
         <li><b>The model runs on your machine.</b> Ollama runs it locally: the first build downloads the open base model's weights from Ollama's library once, and after that it runs offline, so there is no outside AI processor to vet and no international transfer of the data it reads.</li>
@@ -745,7 +949,7 @@
         <li><b>No certificate is claimed.</b> This page carries no ISO 27001 or SOC 2 badge. What it gives you instead is evidence you can re-run yourself: the source, its gate on GitHub's runner, and scorecards a neutral machine re-checks.</li>
       </ul>
     </div>
-    <div class="card"><h3 style="font-size:1.1rem;color:var(--cream)">◊ Ownership, support and exit</h3>
+    <div class="card"><h3 style="font-size:1.1rem;color:var(--cream)">› Ownership, support and exit</h3>
       <ul class="facts">
         <li><b>Supplied by AI Native Solutions.</b> Start at <a href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">ai-nativesolutions.com</a>.</li>
         <li><b>You own what you mint.</b> The Modelfile and the model it builds live on your machine. MIT — no licence fee.</li>
@@ -756,7 +960,7 @@
     </div>
   </div>
 
-  <div class="card" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--cream)">◊ Roll-out — what happens, and what it needs from you</h3>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--cream)">› Roll-out — what happens, and what it needs from you</h3>
     <ol class="steps" style="max-width:74ch">
       <li><b>Pick one job.</b> Repeated, unregulated, with a right answer you can write down — the four templates in the mint are good first picks.</li>
       <li><b>Collect real examples.</b> Inputs from your own work and the answers you would accept. They define the job and, held back, they become the test.</li>
@@ -767,7 +971,7 @@
     </ol>
   </div>
 
-  <div class="card" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--cream)">◊ Risks, answered straight</h3>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--cream)">› Risks, answered straight</h3>
     <dl class="risks">
       <dt>What if a small model isn't good enough for our job?</dt><dd>Then the scorecard says TIES or LOSES, and you keep renting for that job. The shipped review-1b record in the Proof section shows exactly that: it beats its own base and loses to a bigger model, on the record.</dd>
       <dt>Is this real training?</dt><dd>The mint on this page is few-shot tuning baked into a Modelfile — a real, owned, reproducible model, not weight fine-tuning. Weight-level tuning is part of the done-for-you service, where it helps.</dd>
@@ -782,16 +986,14 @@
     </dl>
   </div>
 
-  <div class="card boardcase" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--brass)">◊ The case for your board</h3><p id="ccBoard"></p></div>
+  <div class="card boardcase" style="margin-top:16px"><h3 style="font-size:1.1rem;color:var(--brass)">› The case for your board</h3><p id="ccBoard"></p></div>
 
   <div class="cta-row" style="margin-top:18px">
     <a class="btn forge" href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">Talk to AI Native Solutions</a>
     <a class="btn ghost" href="#mint">Or mint one yourself now</a>
   </div>
-</div></section>
-
-<!-- ADOPTION — what it does for a team, and the ways to run it -->
-<section id="adopt"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-adopt"><summary>What it does for your teams — and the three ways to run it.</summary><div class="legacy"><section id="adopt"><div class="wrap">
   <div class="eyebrow">Adoption</div>
   <h2 class="sec">What it does for your teams — and the three ways to run it.</h2>
   <p class="sub">Each owned model does one job. Start with the one that costs you most in rented calls or staff time, prove it, then add the next. Each card below loads a ready-made starting point into the mint.</p>
@@ -810,10 +1012,8 @@
     <div class="card"><span class="pill">Kept sharp</span><p style="margin:10px 0 0">Your models watched and re-minted as the work changes, new jobs added as they appear, and models that cross-check each other. Where they run is agreed per deployment.</p><a class="btn ghost" href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener" style="margin-top:12px">Talk to AI Native Solutions</a></div>
   </div>
   <p class="note">Terms for the done-for-you and kept-sharp options — scope, support, service levels, warranty and liability — are agreed per deployment. Not on the menu: anything regulated (legal advice, tax, medical or financial products).</p>
-</div></section>
-
-<!-- WHITE PAPER — the short explainer, numbers read live from the shipped records -->
-<section id="paper"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-paper"><summary>Own the narrow model, and prove it with a test that can lose.</summary><div class="legacy"><section id="paper"><div class="wrap">
   <div class="eyebrow">The white paper</div>
   <h2 class="sec">Own the narrow model, and prove it with a test that can lose.</h2>
   <div class="paper">
@@ -835,10 +1035,8 @@
     <h3>5 · Where the idea comes from</h3>
     <p>Proving a model on examples kept out of its spec and re-running the scorecard on a neutral machine instead of trusting it — a recorded score can be held steady and still be wrong — and a receipt allowed to say LOSES or DID_NOT_REPRODUCE, draw on the Guided Entropy Principle (GEP) result that a stable system can stabilize a wrong reference: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning: A derivation of positive ethical evidence, negative ethical evidence, and non-legal moral reasoning," Derivation v0.2. Open Defensive Prior Art (Creative Commons). FallForge Mint itself is AI Native Solutions' own work. Powered by the Konomi architecture, created by Thomas Frumkin.</p>
   </div>
-</div></section>
-
-<!-- FAQ -->
-<section id="faq"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-faq"><summary>The things people ask.</summary><div class="legacy"><section id="faq"><div class="wrap">
   <div class="eyebrow">Questions</div>
   <h2 class="sec">The things people ask.</h2>
   <div style="margin-top:20px">
@@ -851,10 +1049,8 @@
     <details class="faq"><summary>Who supplies it, and who supports it?</summary><p>AI Native Solutions — start at <a href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">ai-nativesolutions.com</a>. The code is MIT-licensed and keeps running without us. Support, service levels, warranty and liability for a deployment are agreed in that deployment's agreement.</p></details>
     <details class="faq"><summary>What does it cost?</summary><p>Building and downloading your Modelfile here is free — you own it, with no account and no per-token bill. If you'd rather we set it up and proved it for you, that's a service we offer too.</p></details>
   </div>
-</div></section>
-
-<!-- CONTACT -->
-<section id="contact"><div class="wrap">
+</div></section></div></details>
+<details class="fold" id="fold-contact"><summary>One job you do a lot. We'll mint you a proof model, free.</summary><div class="legacy"><section id="contact"><div class="wrap">
   <div class="eyebrow">Bring one job</div>
   <h2 class="sec">One job you do a lot. We'll mint you a proof model, free.</h2>
   <p class="sub">Tell AI Native Solutions the repetitive thing you feed an AI most. They'll build an owned model for it and send you the signed scorecard. If it's good, you talk. If it isn't, you've lost nothing and the scorecard says so plainly.</p>
@@ -863,416 +1059,19 @@
     <a class="btn ghost" href="#mint">Or just mint one yourself</a>
   </div>
 </div></section>
+</main></div></details>
+<details class="fold" id="fold-footer"><summary>The original footer</summary><div class="legacy"><p><span class="glyph">›</span> <b style="color:var(--cream)">FallForge Mint</b> · own the model, don't rent it · supplied by <a href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">AI Native Solutions</a> · everything runs in your browser · MIT · Powered by the Konomi architecture, created by Thomas Frumkin<br>
+  Proving a model on examples kept out of its spec and re-running the scorecard on a neutral machine instead of trusting it — a recorded score can be held steady and still be wrong — and a receipt allowed to say LOSES or DID_NOT_REPRODUCE, draw on the Guided Entropy Principle (GEP) result that a stable system can stabilize a wrong reference: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning: A derivation of positive ethical evidence, negative ethical evidence, and non-legal moral reasoning," Derivation v0.2. Open Defensive Prior Art (Creative Commons). FallForge Mint itself is AI Native Solutions' own work.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">FallForge Mint</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Own the model. Do not rent it.<br><span>›</span> A scorecard that can say it lost.</div>
+  </div>
+</footer>
 </main>
-
-<footer><div class="wrap">
-  <span class="glyph">◊</span> <b style="color:var(--cream)">FallForge Mint</b> · own the model, don't rent it · supplied by <a href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">AI Native Solutions</a> · everything runs in your browser · MIT · Powered by the Konomi architecture, created by Thomas Frumkin<br>
-  Proving a model on examples kept out of its spec and re-running the scorecard on a neutral machine instead of trusting it — a recorded score can be held steady and still be wrong — and a receipt allowed to say LOSES or DID_NOT_REPRODUCE, draw on the Guided Entropy Principle (GEP) result that a stable system can stabilize a wrong reference: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning: A derivation of positive ethical evidence, negative ethical evidence, and non-legal moral reasoning," Derivation v0.2. Open Defensive Prior Art (Creative Commons). FallForge Mint itself is AI Native Solutions' own work.
-</div></footer>
-
-<!-- the data the page reads, inlined by make-page.mjs from the repo's own files (the gate fails if they drift) -->
-<script type="application/json" id="data-basis">{
-  "about": "Every external figure the cost case uses, with its source. Nothing in the white paper is typed — the kernel (src/office.mjs) computes from this file and data/office.json. Checked 2026-10-14 unless noted; entries marked 'via estate basis' were sourced in fallfloor-enterprise/prices.lock.json on 2026-09-29/30.",
-  "currency": "GBP, ex-VAT (a VAT-registered business reclaims VAT on hardware; SaaS seats are quoted ex-VAT)",
-  "wageMedianHourly": {
-    "value": 19.67,
-    "unit": "GBP per hour",
-    "what": "ONS ASHE 2025: median hourly earnings excluding overtime, full-time employees, UK",
-    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025",
-    "via": "estate basis 2026-09-29"
-  },
-  "seniorSalary": {
-    "value": 56438,
-    "unit": "GBP per year",
-    "what": "ONS ASHE 2025 Table 14.7a, median gross annual pay, full-time, SOC 2132 IT managers — used for every senior / AI-native lead role",
-    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
-    "via": "estate basis 2026-09-29"
-  },
-  "employerNiRate": {
-    "value": 0.15,
-    "what": "Employer Class 1 National Insurance above the secondary threshold, 2026 to 2027",
-    "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
-    "also": "https://www.iris.co.uk/blog/payroll/employer-national-insurance-contributions-guide/"
-  },
-  "employerNiThreshold": {
-    "value": 5000,
-    "unit": "GBP per year",
-    "what": "Secondary threshold, 2026 to 2027 (£96 a week, £417 a month, £5,000 a year)",
-    "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
-  },
-  "pensionEmployerRate": {
-    "value": 0.03,
-    "what": "Automatic enrolment: minimum employer contribution on qualifying earnings",
-    "source": "https://www.thepensionsregulator.gov.uk/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/declare-your-compliance/ongoing-duties-for-employers/earnings-thresholds",
-    "also": "https://www.moorepay.co.uk/payroll-hr-rates/automatic-enrolment/"
-  },
-  "pensionQeLower": {
-    "value": 6240,
-    "unit": "GBP per year",
-    "what": "Lower level of qualifying earnings, 2026/27",
-    "source": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627"
-  },
-  "pensionQeUpper": {
-    "value": 50270,
-    "unit": "GBP per year",
-    "what": "Upper level of qualifying earnings, 2026/27",
-    "source": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627"
-  },
-  "cpi": {
-    "value": 0.031,
-    "what": "UK CPI, 12 months to August 2026 — applied every year to pay, seats and electricity",
-    "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/august2026",
-    "via": "estate basis 2026-09-29"
-  },
-  "electricityPencePerKwh": {
-    "value": 24.51,
-    "what": "UK non-domestic electricity incl. Climate Change Levy, Q2 2026 (DESNZ Quarterly Energy Prices, Sept 2026)",
-    "source": "https://assets.publishing.service.gov.uk/media/6aba2810fe72ed1e2b02f0e7/Quarterly_Energy_Prices_September_2026.pdf",
-    "via": "estate basis 2026-09-29"
-  },
-  "fxGbpPerUsd": {
-    "value": 0.75396,
-    "what": "ECB reference rates 2026-09-28 (GBP 0.85785 / USD 1.1378 per euro)",
-    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
-    "via": "estate basis 2026-09-29"
-  },
-  "vat": {
-    "value": 0.2,
-    "what": "UK standard rate of VAT",
-    "source": "https://www.gov.uk/vat-rates",
-    "via": "estate basis 2026-09-29"
-  },
-  "seat.crm": {
-    "value": 80,
-    "unit": "GBP per user per month",
-    "product": "Salesforce Pro Suite",
-    "source": "https://www.salesforce.com/uk/sales/pricing/",
-    "via": "estate basis 2026-09-30"
-  },
-  "seat.finance": {
-    "value": 161.5,
-    "unit": "GBP per user per month",
-    "product": "Microsoft Dynamics 365 Finance",
-    "source": "https://www.microsoft.com/en-gb/dynamics-365/products/finance/pricing",
-    "via": "estate basis 2026-09-30"
-  },
-  "seat.hr": {
-    "value": 103.8,
-    "unit": "GBP per user per month",
-    "product": "Microsoft Dynamics 365 Human Resources",
-    "source": "https://www.microsoft.com/en-gb/dynamics-365/products/human-resources/pricing",
-    "via": "estate basis 2026-09-30"
-  },
-  "seat.copilot": {
-    "value": 23.1,
-    "unit": "GBP per user per month",
-    "product": "Microsoft 365 Copilot (enterprise)",
-    "source": "https://www.microsoft.com/en-gb/microsoft-365-copilot/enterprise",
-    "via": "estate basis 2026-09-29"
-  },
-  "frontier": {
-    "inPerM": 2,
-    "outPerM": 10,
-    "unit": "USD per million tokens",
-    "product": "Claude Sonnet 5 (API)",
-    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "via": "estate basis 2026-09-29"
-  },
-  "voicePerMinute": {
-    "value": 0.08,
-    "unit": "USD per minute",
-    "product": "ElevenLabs conversational AI agents (Business, per-minute rate; the agent's language model runs on our own models)",
-    "source": "https://elevenlabs.io/conversational-ai"
-  },
-  "aiBox": {
-    "product": "NVIDIA DGX Spark (GB10, 128 GB unified memory, 4 TB)",
-    "priceIncVat": 4673.35,
-    "priceSource": "https://shop.teqex.co.uk/nvidia-dgx-spark-gb10-128-gb-lpddr5x-sdram-4-tb-ssd-dgx-os-workstation-gold-940-54242-0005-000.html",
-    "priceNote": "current UK listing (launch price was about £3,700 at Scan / Novatech; we use the higher current figure)",
-    "watts": 240,
-    "wattsSource": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
-    "decodeTokPerSec": 368,
-    "prefillTokPerSec": 7950,
-    "throughputSource": "https://www.lmsys.org/blog/2025-10-13-nvidia-dgx-spark",
-    "throughputNote": "LMSYS, SGLang: aggregate decode 368 tokens/s at batch 32, prefill ~7,950 tokens/s"
-  },
-  "hub": {
-    "product": "Apple Mac mini, M4 Pro (12-core CPU, 24 GB, 512 GB)",
-    "priceIncVat": 1399,
-    "priceSource": "https://everymac.com/global-mac-prices/all-msrp-mac-mini-prices-in-united-kingdom.html",
-    "also": "https://pricespy.co.uk/s/mac-mini-m4-pro/",
-    "watts": 155,
-    "wattsSource": "https://www.apple.com/za/mac-mini/specs"
-  },
-  "laptopExtraWatts": {
-    "value": 15,
-    "what": "Intel Core i7-1255U Processor Base Power — the extra draw of in-browser AI on a laptop already in use",
-    "source": "https://www.intel.com/content/www/us/en/products/sku/226259/intel-core-i71255u-processor-12m-cache-up-to-4-70-ghz/specifications.html",
-    "via": "estate basis 2026-09-29"
-  },
-  "awsGpuLondon": {
-    "usdPerHour": 8.944,
-    "unit": "USD per instance-hour",
-    "product": "AWS EC2 p5.4xlarge (1 x NVIDIA H100 80 GB HBM3, 16 vCPU, 256 GiB), Linux on-demand, EU (London) — the dedicated cloud GPU that runs the same open-model class as the AI box",
-    "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/EU%20(London)/Linux/index.json",
-    "specSource": "https://aws.amazon.com/ec2/instance-types/p5/",
-    "via": "AWS price file published 2026-10-12, read 2026-10-14"
-  },
-  "bedrockGptOss120b": {
-    "inPerM": 0.23,
-    "outPerM": 0.93,
-    "unit": "USD per million tokens",
-    "product": "Amazon Bedrock — OpenAI gpt-oss-120b, Standard on-demand, EU (London)",
-    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261014033016/eu-west-2/index.json",
-    "via": "AWS Price List API, published 2026-10-14, read 2026-10-14 (EUW2-gpt-oss-120b-input-tokens $0.00023 / output-tokens $0.00093 per 1K)"
-  },
-  "hoursPerYear": {
-    "value": 8760,
-    "what": "an always-on service: 24 hours x 365 days"
-  },
-  "redundancy": {
-    "weeklyCap": 751,
-    "capFrom": "2026-04-06",
-    "maxServiceYears": 20,
-    "minServiceYears": 2,
-    "weeksPerYear": {
-      "under22": 0.5,
-      "from22to40": 1,
-      "from41": 1.5
-    },
-    "what": "UK statutory redundancy pay: half a week's pay per full year of service under 22, one week from 22 to 40, one and a half weeks from 41; service capped at 20 years; weekly pay capped at £751 for redundancies on or after 6 April 2026 (maximum £22,530); needs 2 years' service",
-    "source": "https://www.gov.uk/redundancy-your-rights/redundancy-pay",
-    "via": "read 2026-10-14"
-  },
-  "statutoryNotice": {
-    "what": "Statutory minimum notice: one week between one month and two years' service; one week per full year from 2 to 12 years; 12 weeks at 12 years or more",
-    "source": "https://www.gov.uk/redundancy-your-rights/notice-periods",
-    "via": "read 2026-10-14"
-  },
-  "collectiveConsultation": {
-    "threshold": 20,
-    "days20to99": 30,
-    "days100plus": 45,
-    "what": "20 or more redundancies at one establishment within 90 days: consult for at least 30 days (20–99) or 45 days (100+) before the first dismissal, and notify the Redundancy Payments Service on form HR1 before consultation starts",
-    "source": "https://www.gov.uk/staff-redundant/redundancy-consultations",
-    "via": "read 2026-10-14"
-  },
-  "discountRateReal": {
-    "value": 0.035,
-    "what": "HM Treasury Green Book Social Time Preference Rate: 3.5% in real terms for years 1 to 30 of an appraisal — combined here with CPI to discount cash flows that rise with inflation",
-    "source": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
-    "via": "read 2026-10-14"
-  }
-}</script>
-<script type="application/json" id="data-trace">{
-  "v": 1,
-  "kind": "fallforgemint-rerun-bundle",
-  "receipt": {
-    "v": 1,
-    "kind": "fallforgemint-scorecard",
-    "base": "llama3.2:1b",
-    "modelFingerprint": "beffb96dc404d182bd4e7a698f06b6b8cfc0f0477bb11663f74a6920716c6b27",
-    "taskHash": "a6d2d378b8d68472155b91b1d5bf92711b654119971dda9be34a828c4f725d0c",
-    "evidenceHash": "fade9daed42b6adc220c4ebb925aa244287e7b495ea1de44d6a044ac975060a4",
-    "heldOut": 5,
-    "baseHits": 0,
-    "mintedHits": 4,
-    "score": 0.8,
-    "verdict": "BEATS",
-    "smallSample": false,
-    "createdAt": "2026-09-28T13:55:01.051Z",
-    "scope": "Self-issued: measured with Ollama on the machine named in evaluatedOn, on held-out examples the holder supplied. Tamper-evident (re-hash to check) but NOT a certification by AI-Native Solutions. The done-for-you tier issues an issuer-signed certified receipt.",
-    "keyClass": "software-ed25519",
-    "holdoutHash": "9101712a5f6a9c971cfcaf5f866b12b074f51e7c8d6cf4d0e81fe6e029183128",
-    "holdoutExcludedFromSpec": true,
-    "heldOutClaim": "The held-out answers were not in the spec given to the model (hash-disjoint); for a few-shot node the spec is all the model was given. Anyone can re-run it on a clean GitHub runner with the re-run rail.",
-    "rerun": "https://github.com/sjgant80-hub/fallforgemint/actions/runs/36431565425",
-    "evaluatedOn": "ollama:llama3.2:1b@baf6a787fdff",
-    "hash": "34f17f8a57ea86c7507b743a144bdf1a946f6001b87cf2c07eefd171ef08f93e",
-    "signature": {
-      "alg": "Ed25519",
-      "pub": "69e1fb019d877c079ba04bbd8b0fbd3bd5a1edee7ebc83882903113e8654d978",
-      "sig": "d376ce8ecbfa92eeca98e0477b951ceb2e65eaa961099be4ef99be2af4a40b5338cd552ada5a1ce4be24c9849834691c70a0fac60989ce24b07754baadee180f"
-    }
-  },
-  "spec": {
-    "task": "Turn a product description into its catalogue SKU: the prefix FF, then every word in capitals, all joined by hyphens.",
-    "base": "llama3.2:1b",
-    "train": [
-      {
-        "input": "blue widget large",
-        "output": "FF-BLUE-WIDGET-LARGE"
-      },
-      {
-        "input": "oak desk",
-        "output": "FF-OAK-DESK"
-      },
-      {
-        "input": "steel water bottle",
-        "output": "FF-STEEL-WATER-BOTTLE"
-      },
-      {
-        "input": "wool scarf grey",
-        "output": "FF-WOOL-SCARF-GREY"
-      }
-    ]
-  },
-  "rows": [
-    {
-      "input": "red gadget small",
-      "correct": "FF-RED-GADGET-SMALL",
-      "baseOut": "You're referring to a small red gadget. There are many possibilities, but I'll give you a few ideas. Can you please provide more context or information about what you're looking for? For example:\n\n* What does it look like? (e.g. a phone, a smartwatch, a gadget for a specific task)\n* What's its purpose? (e.g. a fitness tracker, a camera, a tool for work or hobbies)\n* Do you have any specific brand or model in mind?\n\nThe more details you provide, the better I can help you identify what you're looking for.",
-      "mintedOut": "FF-RED-GADGET-SMALL"
-    },
-    {
-      "input": "linen shirt",
-      "correct": "FF-LINEN-SHIRT",
-      "baseOut": "A linen shirt is a type of casual, breathable, and often lightweight clothing made from linen, a natural fiber derived from the flax plant. Here are some key characteristics and benefits of linen shirts:\n\n**Characteristics:**\n\n* Lightweight and breathable, making it perfect for warm weather\n* Soft and smooth to the touch\n* Can be made from a variety of linen blends, including 100% linen, linen-blend, or linen-wool blends\n* Often features a relaxed fit, with a loose silhouette\n* Can be dressed up or down, making it suitable for both casual and formal occasions\n\n**Benefits:**\n\n* Natural temperature regulation: Linen helps to keep you cool in the summer and warm in the winter, making it an excellent choice for warm weather.\n* Breathability: Linen allows for airflow and moisture wicking, making it ideal for active wear and outdoor activities.\n* Hypoallergenic: Linen is a natural fiber that is resistant to dust mites, mold, and mildew, making it a great choice for people with allergies.\n* Sustainable: Linen is a natural, biodegradable, and renewable resource, making it a more environmentally friendly option compared to synthetic fibers.\n* Versatile: Linen shirts can be dressed up or down and paired with a variety of bottoms, shoes, and accessories.\n\n**Who wears linen shirts?**\n\n* Outdoor enthusiasts (hikers, campers, etc.)\n* Fitness enthusiasts (athletes, runners, etc.)\n* People who value comfort and breathability\n* Those looking for a sustainable and eco-friendly alternative to synthetic fibers\n* Individuals who prefer a relaxed, casual style",
-      "mintedOut": "FF-LINEN-SHIRT"
-    },
-    {
-      "input": "copper kettle",
-      "correct": "FF-COPPER-KETTLE",
-      "baseOut": "A copper kettle is a type of kettle made from copper, a popular material for cookware due to its excellent heat conductivity, durability, and aesthetic appeal. Here are some key characteristics and benefits of copper kettles:\n\n**Characteristics:**\n\n* Copper is an excellent conductor of heat, which means it can heat up quickly and efficiently.\n* Copper kettles are often made from pure copper or a copper alloy, which provides excellent durability and resistance to corrosion.\n* They are typically made from a thick, heavy-gauge copper that can withstand high temperatures.\n* Copper kettles often have a smooth, polished finish that can be an attractive feature.\n\n**Benefits:**\n\n* Copper kettles are known for their excellent heat conductivity, which means they can boil water quickly and efficiently.\n* They are also resistant to corrosion, which means they can withstand exposure to acidic or salty water without rusting or discoloring.\n* Copper kettles are often considered a high-quality, long-lasting option for cooking and brewing.\n* They can add a touch of elegance and sophistication to any kitchen.\n\n**Drawbacks:**\n\n* Copper kettles can be expensive, especially high-quality, pure copper options.\n* They can be heavy, which can make them difficult to handle and store.\n* Copper kettles can be prone to scratches and dents, which can affect their appearance.\n\n**Care and maintenance:**\n\n* Copper kettles require regular cleaning and maintenance to prevent corrosion and maintain their appearance.\n* They should be dried thoroughly after use to prevent water spots and mineral deposits.\n* Avoid using abrasive cleaners or scouring pads, which can scratch the copper surface.\n\nOverall, copper kettles are a popular choice for those who value excellent heat conductivity, durability, and aesthetic appeal. However, they may not be the best option for those on a tight budget or who are looking for a lightweight, easy-to-handle kettle.",
-      "mintedOut": "FF-COPPER-KETTLE"
-    },
-    {
-      "input": "cotton towel white",
-      "correct": "FF-COTTON-TOWEL-WHITE",
-      "baseOut": "A white cotton towel is a common and versatile item. Here are a few things you might want to consider:\n\n1. Absorbency: Cotton is a natural fiber that is known for its absorbency. A white cotton towel is likely to be quite absorbent, making it suitable for drying dishes, wiping up spills, or as a bath towel.\n2. Softness: Cotton is a soft fiber, which means that a white cotton towel is likely to be gentle on your skin.\n3. Durability: Cotton is a relatively durable fabric, which means that a white cotton towel can withstand repeated washing and use without losing its shape or softness.\n4. Care instructions: To keep your white cotton towel looking its best, it's a good idea to follow the care instructions on the label. This may include washing it in cold water, drying it on a low heat setting, and avoiding wringing or twisting it.\n\nSome things to keep in mind when using a white cotton towel:\n\n* It may not be as absorbent as a towel made from a more absorbent material, such as microfiber.\n* It may not be as durable as a towel made from a more durable material, such as polyester.\n* It may not be as soft as a towel made from a softer material, such as bamboo.\n* It may not be as eco-friendly as a towel made from a more sustainable material, such as organic cotton.",
-      "mintedOut": "FF-COTTON-TOWEL-WHITE"
-    },
-    {
-      "input": "denim jacket",
-      "correct": "FF-DENIM-JACKET",
-      "baseOut": "A denim jacket is a classic and versatile piece of clothing that has been a staple in many people's wardrobes for decades. Here are some interesting facts and tips about denim jackets:\n\n**History:** The denim jacket originated in the 19th century in the United States, where it was known as a \"work jacket.\" It was designed to be durable and practical for working-class people, who needed a jacket that could withstand the rigors of their jobs.\n\n**Design:** Denim jackets are typically made from denim fabric, which is a type of cotton twill fabric. The fabric is woven in a specific way to create a strong and durable texture that can withstand wear and tear. Denim jackets often have a relaxed fit, with a loose silhouette and a slight bell shape at the shoulders.\n\n**Types:** There are many different types of denim jackets, including:\n\n* Classic denim jacket: A traditional denim jacket with a straight cut and a fitted silhouette.\n* Flannel denim jacket: A denim jacket with a flannel lining, often worn for colder weather.\n* Chinos denim jacket: A denim jacket made from chinos, a type of cotton fabric that is similar to denim but lighter in weight.\n* Denim jacket with embroidery or patches: A denim jacket with decorative embroidery or patches, often worn for fashion or novelty purposes.\n\n**Care:** To keep your denim jacket looking its best, it's essential to follow proper care instructions. Here are some tips:\n\n* Wash your denim jacket in cold water to prevent fading or shrinkage.\n* Avoid using bleach or harsh chemicals, which can damage the fabric.\n* Hang your denim jacket to dry, rather than putting it in the dryer.\n* Consider applying a fabric protector to your denim jacket to repel stains and spills.\n\n**Style tips:** Here are some style tips to keep in mind when wearing a denim jacket:\n\n* Pair your denim jacket with a plain white or black t-shirt and jeans for a classic look.\n* Add a leather jacket or a denim vest for a more edgy look.\n* Wear your denim jacket with a dress shirt and dress pants for a more formal look.\n* Experiment with different styles, such as a fitted jacket or a loose, flowy silhouette.\n\nOverall, a denim jacket is a timeless and versatile piece of clothing that can be worn in many different ways. With proper care and styling, it can last for years to come.",
-      "mintedOut": "FF-DENI-JACKET"
-    }
-  ],
-  "evaluatedOn": "ollama:llama3.2:1b@baf6a787fdff",
-  "hash": "dda8e3825032393014c4b717971d2305b9ec4cb22bbc5e819e7f62e84057a94b"
-}</script>
-<script type="application/json" id="data-facts">{
-  "about": "Measured on GitHub's runner by the gate on every push: each organ's tests, then its witness mutation gate. tools/facts.mjs writes this file from those runs and the gate fails if the committed copy differs. The page reads it.",
-  "witness": "sjgant80-hub/witness v0.6",
-  "organs": [
-    {
-      "file": "kernel.mjs",
-      "graderSha256": "40bb97099c34ef196cb688c301e425e886b758e3400b86609b76a143fd6b68fe",
-      "testsSha256": "e51addba15d61226eb019866e0d5adf933b555829d9806208cd90c7237caee86",
-      "tests": 81,
-      "mutants": 426,
-      "killed": 425,
-      "equivalent": 1,
-      "survived": 0,
-      "score": 0.998,
-      "survivors": [
-        {
-          "line": 51,
-          "mutation": "\u003c → \u003c=",
-          "snippet": "for (let t = 16; t \u003c 64; t++) {",
-          "reason": "Genuinely equivalent: the mutated bound runs one extra schedule iteration that writes w[64], out of bounds on the fixed Uint32Array(64) — typed-array OOB writes are silently discarded, the loop body has no other side effect, and nothing reads past w[63]. Behaviour is bit-identical; the FIPS vectors pass either way."
-        }
-      ]
-    },
-    {
-      "file": "costcase.mjs",
-      "graderSha256": "ff8bc58cf20279fcc6e5eb4ebbea4ce96eca04ccaeb537127a97e4ba11cff076",
-      "testsSha256": "28a10b51d5badee46daba7fb85c8dd6c02663290f78cb9af9c055b572191d2dd",
-      "tests": 14,
-      "mutants": 28,
-      "killed": 28,
-      "equivalent": 0,
-      "survived": 0,
-      "score": 1,
-      "survivors": []
-    }
-  ]
-}</script>
-<script type="application/json" id="data-manifest">{
-  "v": 1,
-  "kind": "fallforge-mint-manifest",
-  "node": "review-1b",
-  "base": "llama3.2:1b",
-  "limb": "qwen2.5:14b",
-  "tuning": "prompt-tuned (Modelfile) — weight-level LoRA is v2",
-  "rounds": 1,
-  "evalName": "code-review-v1",
-  "trainHash": "f50d2f1ba62a71fb4fb477194f0f0040098e2a9210638a0c040ea5c477870717",
-  "modelfileHash": "69cd0c622467504ead22fdfc148292a34b038d7d21ff0ce298d5c40c1af787b9",
-  "receipts": [
-    {
-      "vs": "llama3.2:1b",
-      "hash": "52517cbf310f94124165ea6bd1d31fdb83901696c6aa43aba6ace6a6344f4a74",
-      "verdict": "BEATS",
-      "certified": true
-    },
-    {
-      "vs": "qwen2.5:7b",
-      "hash": "82fa7701ba5319cb2f76b6c54c5d4d8a5c7af28384545fd463d9235eaae7d728",
-      "verdict": "LOSES",
-      "certified": false
-    }
-  ],
-  "createdAt": "2026-09-14T21:49:02.243Z",
-  "scope": "receipts are scoped to their probe sets — a mint is a measurement, never a general claim",
-  "hash": "41a7c0a902725a4e142410d401328f0ed7ac319ddf6a8456e438291fff87d57a",
-  "signature": {
-    "alg": "Ed25519",
-    "pub": "302a300506032b65700321005fdc6d87aaead5ae124f74a837b236646301101483a5789a2e97b10041caa0a6",
-    "sig": "a414442dbc35a04f8abb39b5a5997429822d28554425c225bb2ec85ee1533f7bbdbd5d33f9e2f360f37fe04d94fa7ad9cc0178d5367c778092dabe13eeac8309"
-  }
-}</script>
-<script type="application/json" id="data-receipt-base">{
-  "v": 1,
-  "kind": "fallforge-gate-receipt",
-  "task": "code-review-v1",
-  "probes": 16,
-  "candidate": {
-    "model": "review-1b",
-    "passed": 9,
-    "passRate": 0.5625,
-    "meanMs": 3235
-  },
-  "baseline": {
-    "model": "llama3.2:1b",
-    "passed": 4,
-    "passRate": 0.25,
-    "meanMs": 1859
-  },
-  "passDelta": 0.3125,
-  "speedX": 0.57,
-  "verdict": "BEATS",
-  "certified": true,
-  "scoredAt": "2026-09-14T21:49:02.243Z",
-  "scope": "this probe set only — a receipt is a measurement, never a general claim",
-  "hash": "52517cbf310f94124165ea6bd1d31fdb83901696c6aa43aba6ace6a6344f4a74"
-}</script>
-<script type="application/json" id="data-receipt-qwen">{
-  "v": 1,
-  "kind": "fallforge-gate-receipt",
-  "task": "code-review-v1",
-  "probes": 16,
-  "candidate": {
-    "model": "review-1b",
-    "passed": 9,
-    "passRate": 0.5625,
-    "meanMs": 3235
-  },
-  "baseline": {
-    "model": "qwen2.5:7b",
-    "passed": 11,
-    "passRate": 0.6875,
-    "meanMs": 7003
-  },
-  "passDelta": -0.125,
-  "speedX": 2.17,
-  "verdict": "LOSES",
-  "certified": false,
-  "scoredAt": "2026-09-14T21:49:02.243Z",
-  "scope": "this probe set only — a receipt is a measurement, never a general claim",
-  "hash": "82fa7701ba5319cb2f76b6c54c5d4d8a5c7af28384545fd463d9235eaae7d728"
-}</script>
 <script type="module">
 // ⟦KERNEL-BEGIN⟧ generated from kernel.mjs by make-page.mjs — do not edit here
 // FallForge Mint — the minting pipeline's pure core. Layer 2 of the sovereign-node factory:
@@ -3394,6 +3193,703 @@ $('gateBreak').addEventListener('click', () => {
   render();
 })();
 
+</script>
+<!-- the data the page reads, inlined by make-page.mjs from the repo's own files (the gate fails if they drift) -->
+<script type="application/json" id="data-basis">{
+  "about": "Every external figure the cost case uses, with its source. Nothing in the white paper is typed — the kernel (src/office.mjs) computes from this file and data/office.json. Checked 2026-10-14 unless noted; entries marked 'via estate basis' were sourced in fallfloor-enterprise/prices.lock.json on 2026-09-29/30.",
+  "currency": "GBP, ex-VAT (a VAT-registered business reclaims VAT on hardware; SaaS seats are quoted ex-VAT)",
+  "wageMedianHourly": {
+    "value": 19.67,
+    "unit": "GBP per hour",
+    "what": "ONS ASHE 2025: median hourly earnings excluding overtime, full-time employees, UK",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025",
+    "via": "estate basis 2026-09-29"
+  },
+  "seniorSalary": {
+    "value": 56438,
+    "unit": "GBP per year",
+    "what": "ONS ASHE 2025 Table 14.7a, median gross annual pay, full-time, SOC 2132 IT managers — used for every senior / AI-native lead role",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "via": "estate basis 2026-09-29"
+  },
+  "employerNiRate": {
+    "value": 0.15,
+    "what": "Employer Class 1 National Insurance above the secondary threshold, 2026 to 2027",
+    "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+    "also": "https://www.iris.co.uk/blog/payroll/employer-national-insurance-contributions-guide/"
+  },
+  "employerNiThreshold": {
+    "value": 5000,
+    "unit": "GBP per year",
+    "what": "Secondary threshold, 2026 to 2027 (£96 a week, £417 a month, £5,000 a year)",
+    "source": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+  },
+  "pensionEmployerRate": {
+    "value": 0.03,
+    "what": "Automatic enrolment: minimum employer contribution on qualifying earnings",
+    "source": "https://www.thepensionsregulator.gov.uk/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/declare-your-compliance/ongoing-duties-for-employers/earnings-thresholds",
+    "also": "https://www.moorepay.co.uk/payroll-hr-rates/automatic-enrolment/"
+  },
+  "pensionQeLower": {
+    "value": 6240,
+    "unit": "GBP per year",
+    "what": "Lower level of qualifying earnings, 2026/27",
+    "source": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627"
+  },
+  "pensionQeUpper": {
+    "value": 50270,
+    "unit": "GBP per year",
+    "what": "Upper level of qualifying earnings, 2026/27",
+    "source": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627"
+  },
+  "cpi": {
+    "value": 0.031,
+    "what": "UK CPI, 12 months to August 2026 — applied every year to pay, seats and electricity",
+    "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/august2026",
+    "via": "estate basis 2026-09-29"
+  },
+  "electricityPencePerKwh": {
+    "value": 24.51,
+    "what": "UK non-domestic electricity incl. Climate Change Levy, Q2 2026 (DESNZ Quarterly Energy Prices, Sept 2026)",
+    "source": "https://assets.publishing.service.gov.uk/media/6aba2810fe72ed1e2b02f0e7/Quarterly_Energy_Prices_September_2026.pdf",
+    "via": "estate basis 2026-09-29"
+  },
+  "fxGbpPerUsd": {
+    "value": 0.75396,
+    "what": "ECB reference rates 2026-09-28 (GBP 0.85785 / USD 1.1378 per euro)",
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "via": "estate basis 2026-09-29"
+  },
+  "vat": {
+    "value": 0.2,
+    "what": "UK standard rate of VAT",
+    "source": "https://www.gov.uk/vat-rates",
+    "via": "estate basis 2026-09-29"
+  },
+  "seat.crm": {
+    "value": 80,
+    "unit": "GBP per user per month",
+    "product": "Salesforce Pro Suite",
+    "source": "https://www.salesforce.com/uk/sales/pricing/",
+    "via": "estate basis 2026-09-30"
+  },
+  "seat.finance": {
+    "value": 161.5,
+    "unit": "GBP per user per month",
+    "product": "Microsoft Dynamics 365 Finance",
+    "source": "https://www.microsoft.com/en-gb/dynamics-365/products/finance/pricing",
+    "via": "estate basis 2026-09-30"
+  },
+  "seat.hr": {
+    "value": 103.8,
+    "unit": "GBP per user per month",
+    "product": "Microsoft Dynamics 365 Human Resources",
+    "source": "https://www.microsoft.com/en-gb/dynamics-365/products/human-resources/pricing",
+    "via": "estate basis 2026-09-30"
+  },
+  "seat.copilot": {
+    "value": 23.1,
+    "unit": "GBP per user per month",
+    "product": "Microsoft 365 Copilot (enterprise)",
+    "source": "https://www.microsoft.com/en-gb/microsoft-365-copilot/enterprise",
+    "via": "estate basis 2026-09-29"
+  },
+  "frontier": {
+    "inPerM": 2,
+    "outPerM": 10,
+    "unit": "USD per million tokens",
+    "product": "Claude Sonnet 5 (API)",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "via": "estate basis 2026-09-29"
+  },
+  "voicePerMinute": {
+    "value": 0.08,
+    "unit": "USD per minute",
+    "product": "ElevenLabs conversational AI agents (Business, per-minute rate; the agent's language model runs on our own models)",
+    "source": "https://elevenlabs.io/conversational-ai"
+  },
+  "aiBox": {
+    "product": "NVIDIA DGX Spark (GB10, 128 GB unified memory, 4 TB)",
+    "priceIncVat": 4673.35,
+    "priceSource": "https://shop.teqex.co.uk/nvidia-dgx-spark-gb10-128-gb-lpddr5x-sdram-4-tb-ssd-dgx-os-workstation-gold-940-54242-0005-000.html",
+    "priceNote": "current UK listing (launch price was about £3,700 at Scan / Novatech; we use the higher current figure)",
+    "watts": 240,
+    "wattsSource": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "decodeTokPerSec": 368,
+    "prefillTokPerSec": 7950,
+    "throughputSource": "https://www.lmsys.org/blog/2025-10-13-nvidia-dgx-spark",
+    "throughputNote": "LMSYS, SGLang: aggregate decode 368 tokens/s at batch 32, prefill ~7,950 tokens/s"
+  },
+  "hub": {
+    "product": "Apple Mac mini, M4 Pro (12-core CPU, 24 GB, 512 GB)",
+    "priceIncVat": 1399,
+    "priceSource": "https://everymac.com/global-mac-prices/all-msrp-mac-mini-prices-in-united-kingdom.html",
+    "also": "https://pricespy.co.uk/s/mac-mini-m4-pro/",
+    "watts": 155,
+    "wattsSource": "https://www.apple.com/za/mac-mini/specs"
+  },
+  "laptopExtraWatts": {
+    "value": 15,
+    "what": "Intel Core i7-1255U Processor Base Power — the extra draw of in-browser AI on a laptop already in use",
+    "source": "https://www.intel.com/content/www/us/en/products/sku/226259/intel-core-i71255u-processor-12m-cache-up-to-4-70-ghz/specifications.html",
+    "via": "estate basis 2026-09-29"
+  },
+  "awsGpuLondon": {
+    "usdPerHour": 8.944,
+    "unit": "USD per instance-hour",
+    "product": "AWS EC2 p5.4xlarge (1 x NVIDIA H100 80 GB HBM3, 16 vCPU, 256 GiB), Linux on-demand, EU (London) — the dedicated cloud GPU that runs the same open-model class as the AI box",
+    "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/EU%20(London)/Linux/index.json",
+    "specSource": "https://aws.amazon.com/ec2/instance-types/p5/",
+    "via": "AWS price file published 2026-10-12, read 2026-10-14"
+  },
+  "bedrockGptOss120b": {
+    "inPerM": 0.23,
+    "outPerM": 0.93,
+    "unit": "USD per million tokens",
+    "product": "Amazon Bedrock — OpenAI gpt-oss-120b, Standard on-demand, EU (London)",
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261014033016/eu-west-2/index.json",
+    "via": "AWS Price List API, published 2026-10-14, read 2026-10-14 (EUW2-gpt-oss-120b-input-tokens $0.00023 / output-tokens $0.00093 per 1K)"
+  },
+  "hoursPerYear": {
+    "value": 8760,
+    "what": "an always-on service: 24 hours x 365 days"
+  },
+  "redundancy": {
+    "weeklyCap": 751,
+    "capFrom": "2026-04-06",
+    "maxServiceYears": 20,
+    "minServiceYears": 2,
+    "weeksPerYear": {
+      "under22": 0.5,
+      "from22to40": 1,
+      "from41": 1.5
+    },
+    "what": "UK statutory redundancy pay: half a week's pay per full year of service under 22, one week from 22 to 40, one and a half weeks from 41; service capped at 20 years; weekly pay capped at £751 for redundancies on or after 6 April 2026 (maximum £22,530); needs 2 years' service",
+    "source": "https://www.gov.uk/redundancy-your-rights/redundancy-pay",
+    "via": "read 2026-10-14"
+  },
+  "statutoryNotice": {
+    "what": "Statutory minimum notice: one week between one month and two years' service; one week per full year from 2 to 12 years; 12 weeks at 12 years or more",
+    "source": "https://www.gov.uk/redundancy-your-rights/notice-periods",
+    "via": "read 2026-10-14"
+  },
+  "collectiveConsultation": {
+    "threshold": 20,
+    "days20to99": 30,
+    "days100plus": 45,
+    "what": "20 or more redundancies at one establishment within 90 days: consult for at least 30 days (20–99) or 45 days (100+) before the first dismissal, and notify the Redundancy Payments Service on form HR1 before consultation starts",
+    "source": "https://www.gov.uk/staff-redundant/redundancy-consultations",
+    "via": "read 2026-10-14"
+  },
+  "discountRateReal": {
+    "value": 0.035,
+    "what": "HM Treasury Green Book Social Time Preference Rate: 3.5% in real terms for years 1 to 30 of an appraisal — combined here with CPI to discount cash flows that rise with inflation",
+    "source": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+    "via": "read 2026-10-14"
+  }
+}</script>
+<script type="application/json" id="data-trace">{
+  "v": 1,
+  "kind": "fallforgemint-rerun-bundle",
+  "receipt": {
+    "v": 1,
+    "kind": "fallforgemint-scorecard",
+    "base": "llama3.2:1b",
+    "modelFingerprint": "beffb96dc404d182bd4e7a698f06b6b8cfc0f0477bb11663f74a6920716c6b27",
+    "taskHash": "a6d2d378b8d68472155b91b1d5bf92711b654119971dda9be34a828c4f725d0c",
+    "evidenceHash": "fade9daed42b6adc220c4ebb925aa244287e7b495ea1de44d6a044ac975060a4",
+    "heldOut": 5,
+    "baseHits": 0,
+    "mintedHits": 4,
+    "score": 0.8,
+    "verdict": "BEATS",
+    "smallSample": false,
+    "createdAt": "2026-09-28T13:55:01.051Z",
+    "scope": "Self-issued: measured with Ollama on the machine named in evaluatedOn, on held-out examples the holder supplied. Tamper-evident (re-hash to check) but NOT a certification by AI-Native Solutions. The done-for-you tier issues an issuer-signed certified receipt.",
+    "keyClass": "software-ed25519",
+    "holdoutHash": "9101712a5f6a9c971cfcaf5f866b12b074f51e7c8d6cf4d0e81fe6e029183128",
+    "holdoutExcludedFromSpec": true,
+    "heldOutClaim": "The held-out answers were not in the spec given to the model (hash-disjoint); for a few-shot node the spec is all the model was given. Anyone can re-run it on a clean GitHub runner with the re-run rail.",
+    "rerun": "https://github.com/sjgant80-hub/fallforgemint/actions/runs/36431565425",
+    "evaluatedOn": "ollama:llama3.2:1b@baf6a787fdff",
+    "hash": "34f17f8a57ea86c7507b743a144bdf1a946f6001b87cf2c07eefd171ef08f93e",
+    "signature": {
+      "alg": "Ed25519",
+      "pub": "69e1fb019d877c079ba04bbd8b0fbd3bd5a1edee7ebc83882903113e8654d978",
+      "sig": "d376ce8ecbfa92eeca98e0477b951ceb2e65eaa961099be4ef99be2af4a40b5338cd552ada5a1ce4be24c9849834691c70a0fac60989ce24b07754baadee180f"
+    }
+  },
+  "spec": {
+    "task": "Turn a product description into its catalogue SKU: the prefix FF, then every word in capitals, all joined by hyphens.",
+    "base": "llama3.2:1b",
+    "train": [
+      {
+        "input": "blue widget large",
+        "output": "FF-BLUE-WIDGET-LARGE"
+      },
+      {
+        "input": "oak desk",
+        "output": "FF-OAK-DESK"
+      },
+      {
+        "input": "steel water bottle",
+        "output": "FF-STEEL-WATER-BOTTLE"
+      },
+      {
+        "input": "wool scarf grey",
+        "output": "FF-WOOL-SCARF-GREY"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "input": "red gadget small",
+      "correct": "FF-RED-GADGET-SMALL",
+      "baseOut": "You're referring to a small red gadget. There are many possibilities, but I'll give you a few ideas. Can you please provide more context or information about what you're looking for? For example:\n\n* What does it look like? (e.g. a phone, a smartwatch, a gadget for a specific task)\n* What's its purpose? (e.g. a fitness tracker, a camera, a tool for work or hobbies)\n* Do you have any specific brand or model in mind?\n\nThe more details you provide, the better I can help you identify what you're looking for.",
+      "mintedOut": "FF-RED-GADGET-SMALL"
+    },
+    {
+      "input": "linen shirt",
+      "correct": "FF-LINEN-SHIRT",
+      "baseOut": "A linen shirt is a type of casual, breathable, and often lightweight clothing made from linen, a natural fiber derived from the flax plant. Here are some key characteristics and benefits of linen shirts:\n\n**Characteristics:**\n\n* Lightweight and breathable, making it perfect for warm weather\n* Soft and smooth to the touch\n* Can be made from a variety of linen blends, including 100% linen, linen-blend, or linen-wool blends\n* Often features a relaxed fit, with a loose silhouette\n* Can be dressed up or down, making it suitable for both casual and formal occasions\n\n**Benefits:**\n\n* Natural temperature regulation: Linen helps to keep you cool in the summer and warm in the winter, making it an excellent choice for warm weather.\n* Breathability: Linen allows for airflow and moisture wicking, making it ideal for active wear and outdoor activities.\n* Hypoallergenic: Linen is a natural fiber that is resistant to dust mites, mold, and mildew, making it a great choice for people with allergies.\n* Sustainable: Linen is a natural, biodegradable, and renewable resource, making it a more environmentally friendly option compared to synthetic fibers.\n* Versatile: Linen shirts can be dressed up or down and paired with a variety of bottoms, shoes, and accessories.\n\n**Who wears linen shirts?**\n\n* Outdoor enthusiasts (hikers, campers, etc.)\n* Fitness enthusiasts (athletes, runners, etc.)\n* People who value comfort and breathability\n* Those looking for a sustainable and eco-friendly alternative to synthetic fibers\n* Individuals who prefer a relaxed, casual style",
+      "mintedOut": "FF-LINEN-SHIRT"
+    },
+    {
+      "input": "copper kettle",
+      "correct": "FF-COPPER-KETTLE",
+      "baseOut": "A copper kettle is a type of kettle made from copper, a popular material for cookware due to its excellent heat conductivity, durability, and aesthetic appeal. Here are some key characteristics and benefits of copper kettles:\n\n**Characteristics:**\n\n* Copper is an excellent conductor of heat, which means it can heat up quickly and efficiently.\n* Copper kettles are often made from pure copper or a copper alloy, which provides excellent durability and resistance to corrosion.\n* They are typically made from a thick, heavy-gauge copper that can withstand high temperatures.\n* Copper kettles often have a smooth, polished finish that can be an attractive feature.\n\n**Benefits:**\n\n* Copper kettles are known for their excellent heat conductivity, which means they can boil water quickly and efficiently.\n* They are also resistant to corrosion, which means they can withstand exposure to acidic or salty water without rusting or discoloring.\n* Copper kettles are often considered a high-quality, long-lasting option for cooking and brewing.\n* They can add a touch of elegance and sophistication to any kitchen.\n\n**Drawbacks:**\n\n* Copper kettles can be expensive, especially high-quality, pure copper options.\n* They can be heavy, which can make them difficult to handle and store.\n* Copper kettles can be prone to scratches and dents, which can affect their appearance.\n\n**Care and maintenance:**\n\n* Copper kettles require regular cleaning and maintenance to prevent corrosion and maintain their appearance.\n* They should be dried thoroughly after use to prevent water spots and mineral deposits.\n* Avoid using abrasive cleaners or scouring pads, which can scratch the copper surface.\n\nOverall, copper kettles are a popular choice for those who value excellent heat conductivity, durability, and aesthetic appeal. However, they may not be the best option for those on a tight budget or who are looking for a lightweight, easy-to-handle kettle.",
+      "mintedOut": "FF-COPPER-KETTLE"
+    },
+    {
+      "input": "cotton towel white",
+      "correct": "FF-COTTON-TOWEL-WHITE",
+      "baseOut": "A white cotton towel is a common and versatile item. Here are a few things you might want to consider:\n\n1. Absorbency: Cotton is a natural fiber that is known for its absorbency. A white cotton towel is likely to be quite absorbent, making it suitable for drying dishes, wiping up spills, or as a bath towel.\n2. Softness: Cotton is a soft fiber, which means that a white cotton towel is likely to be gentle on your skin.\n3. Durability: Cotton is a relatively durable fabric, which means that a white cotton towel can withstand repeated washing and use without losing its shape or softness.\n4. Care instructions: To keep your white cotton towel looking its best, it's a good idea to follow the care instructions on the label. This may include washing it in cold water, drying it on a low heat setting, and avoiding wringing or twisting it.\n\nSome things to keep in mind when using a white cotton towel:\n\n* It may not be as absorbent as a towel made from a more absorbent material, such as microfiber.\n* It may not be as durable as a towel made from a more durable material, such as polyester.\n* It may not be as soft as a towel made from a softer material, such as bamboo.\n* It may not be as eco-friendly as a towel made from a more sustainable material, such as organic cotton.",
+      "mintedOut": "FF-COTTON-TOWEL-WHITE"
+    },
+    {
+      "input": "denim jacket",
+      "correct": "FF-DENIM-JACKET",
+      "baseOut": "A denim jacket is a classic and versatile piece of clothing that has been a staple in many people's wardrobes for decades. Here are some interesting facts and tips about denim jackets:\n\n**History:** The denim jacket originated in the 19th century in the United States, where it was known as a \"work jacket.\" It was designed to be durable and practical for working-class people, who needed a jacket that could withstand the rigors of their jobs.\n\n**Design:** Denim jackets are typically made from denim fabric, which is a type of cotton twill fabric. The fabric is woven in a specific way to create a strong and durable texture that can withstand wear and tear. Denim jackets often have a relaxed fit, with a loose silhouette and a slight bell shape at the shoulders.\n\n**Types:** There are many different types of denim jackets, including:\n\n* Classic denim jacket: A traditional denim jacket with a straight cut and a fitted silhouette.\n* Flannel denim jacket: A denim jacket with a flannel lining, often worn for colder weather.\n* Chinos denim jacket: A denim jacket made from chinos, a type of cotton fabric that is similar to denim but lighter in weight.\n* Denim jacket with embroidery or patches: A denim jacket with decorative embroidery or patches, often worn for fashion or novelty purposes.\n\n**Care:** To keep your denim jacket looking its best, it's essential to follow proper care instructions. Here are some tips:\n\n* Wash your denim jacket in cold water to prevent fading or shrinkage.\n* Avoid using bleach or harsh chemicals, which can damage the fabric.\n* Hang your denim jacket to dry, rather than putting it in the dryer.\n* Consider applying a fabric protector to your denim jacket to repel stains and spills.\n\n**Style tips:** Here are some style tips to keep in mind when wearing a denim jacket:\n\n* Pair your denim jacket with a plain white or black t-shirt and jeans for a classic look.\n* Add a leather jacket or a denim vest for a more edgy look.\n* Wear your denim jacket with a dress shirt and dress pants for a more formal look.\n* Experiment with different styles, such as a fitted jacket or a loose, flowy silhouette.\n\nOverall, a denim jacket is a timeless and versatile piece of clothing that can be worn in many different ways. With proper care and styling, it can last for years to come.",
+      "mintedOut": "FF-DENI-JACKET"
+    }
+  ],
+  "evaluatedOn": "ollama:llama3.2:1b@baf6a787fdff",
+  "hash": "dda8e3825032393014c4b717971d2305b9ec4cb22bbc5e819e7f62e84057a94b"
+}</script>
+<script type="application/json" id="data-facts">{
+  "about": "Measured on GitHub's runner by the gate on every push: each organ's tests, then its witness mutation gate. tools/facts.mjs writes this file from those runs and the gate fails if the committed copy differs. The page reads it.",
+  "witness": "sjgant80-hub/witness v0.6",
+  "organs": [
+    {
+      "file": "kernel.mjs",
+      "graderSha256": "40bb97099c34ef196cb688c301e425e886b758e3400b86609b76a143fd6b68fe",
+      "testsSha256": "e51addba15d61226eb019866e0d5adf933b555829d9806208cd90c7237caee86",
+      "tests": 81,
+      "mutants": 426,
+      "killed": 425,
+      "equivalent": 1,
+      "survived": 0,
+      "score": 0.998,
+      "survivors": [
+        {
+          "line": 51,
+          "mutation": "\u003c → \u003c=",
+          "snippet": "for (let t = 16; t \u003c 64; t++) {",
+          "reason": "Genuinely equivalent: the mutated bound runs one extra schedule iteration that writes w[64], out of bounds on the fixed Uint32Array(64) — typed-array OOB writes are silently discarded, the loop body has no other side effect, and nothing reads past w[63]. Behaviour is bit-identical; the FIPS vectors pass either way."
+        }
+      ]
+    },
+    {
+      "file": "costcase.mjs",
+      "graderSha256": "ff8bc58cf20279fcc6e5eb4ebbea4ce96eca04ccaeb537127a97e4ba11cff076",
+      "testsSha256": "28a10b51d5badee46daba7fb85c8dd6c02663290f78cb9af9c055b572191d2dd",
+      "tests": 14,
+      "mutants": 28,
+      "killed": 28,
+      "equivalent": 0,
+      "survived": 0,
+      "score": 1,
+      "survivors": []
+    }
+  ]
+}</script>
+<script type="application/json" id="data-manifest">{
+  "v": 1,
+  "kind": "fallforge-mint-manifest",
+  "node": "review-1b",
+  "base": "llama3.2:1b",
+  "limb": "qwen2.5:14b",
+  "tuning": "prompt-tuned (Modelfile) — weight-level LoRA is v2",
+  "rounds": 1,
+  "evalName": "code-review-v1",
+  "trainHash": "f50d2f1ba62a71fb4fb477194f0f0040098e2a9210638a0c040ea5c477870717",
+  "modelfileHash": "69cd0c622467504ead22fdfc148292a34b038d7d21ff0ce298d5c40c1af787b9",
+  "receipts": [
+    {
+      "vs": "llama3.2:1b",
+      "hash": "52517cbf310f94124165ea6bd1d31fdb83901696c6aa43aba6ace6a6344f4a74",
+      "verdict": "BEATS",
+      "certified": true
+    },
+    {
+      "vs": "qwen2.5:7b",
+      "hash": "82fa7701ba5319cb2f76b6c54c5d4d8a5c7af28384545fd463d9235eaae7d728",
+      "verdict": "LOSES",
+      "certified": false
+    }
+  ],
+  "createdAt": "2026-09-14T21:49:02.243Z",
+  "scope": "receipts are scoped to their probe sets — a mint is a measurement, never a general claim",
+  "hash": "41a7c0a902725a4e142410d401328f0ed7ac319ddf6a8456e438291fff87d57a",
+  "signature": {
+    "alg": "Ed25519",
+    "pub": "302a300506032b65700321005fdc6d87aaead5ae124f74a837b236646301101483a5789a2e97b10041caa0a6",
+    "sig": "a414442dbc35a04f8abb39b5a5997429822d28554425c225bb2ec85ee1533f7bbdbd5d33f9e2f360f37fe04d94fa7ad9cc0178d5367c778092dabe13eeac8309"
+  }
+}</script>
+<script type="application/json" id="data-receipt-base">{
+  "v": 1,
+  "kind": "fallforge-gate-receipt",
+  "task": "code-review-v1",
+  "probes": 16,
+  "candidate": {
+    "model": "review-1b",
+    "passed": 9,
+    "passRate": 0.5625,
+    "meanMs": 3235
+  },
+  "baseline": {
+    "model": "llama3.2:1b",
+    "passed": 4,
+    "passRate": 0.25,
+    "meanMs": 1859
+  },
+  "passDelta": 0.3125,
+  "speedX": 0.57,
+  "verdict": "BEATS",
+  "certified": true,
+  "scoredAt": "2026-09-14T21:49:02.243Z",
+  "scope": "this probe set only — a receipt is a measurement, never a general claim",
+  "hash": "52517cbf310f94124165ea6bd1d31fdb83901696c6aa43aba6ace6a6344f4a74"
+}</script>
+<script type="application/json" id="data-receipt-qwen">{
+  "v": 1,
+  "kind": "fallforge-gate-receipt",
+  "task": "code-review-v1",
+  "probes": 16,
+  "candidate": {
+    "model": "review-1b",
+    "passed": 9,
+    "passRate": 0.5625,
+    "meanMs": 3235
+  },
+  "baseline": {
+    "model": "qwen2.5:7b",
+    "passed": 11,
+    "passRate": 0.6875,
+    "meanMs": 7003
+  },
+  "passDelta": -0.125,
+  "speedX": 2.17,
+  "verdict": "LOSES",
+  "certified": false,
+  "scoredAt": "2026-09-14T21:49:02.243Z",
+  "scope": "this probe set only — a receipt is a measurement, never a general claim",
+  "hash": "82fa7701ba5319cb2f76b6c54c5d4d8a5c7af28384545fd463d9235eaae7d728"
+}</script>
+<script>
+// after the page's words and its script: the house kit. It draws; it is not text to read.
+// vendor/house/crystal.js, inlined byte for byte (export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const get = (id) => { try { return JSON.parse($(id).textContent); } catch { return null; } };
+  const facts = get('data-facts'), rb = get('data-receipt-base'), rq = get('data-receipt-qwen');
+  const faces = [], labels = [];
+  for (const o of (facts && facts.organs) || []) { faces.push(o.survived === 0); labels.push(o.file + ' · ' + o.killed + ' of ' + o.mutants + ' breaks caught'); }
+  for (const r of [rb, rq]) if (r) { faces.push(r.verdict === 'BEATS'); labels.push(r.candidate.model + ' ' + r.candidate.passed + ' of ' + r.probes + ' · ' + r.baseline.model + ' ' + r.baseline.passed + ' · ' + r.verdict); }
+  const organs = (facts && facts.organs) || [], fmt = (n) => Number(n).toLocaleString('en-GB');
+  const val = (k) => { const [f, key] = [k.slice(0, k.lastIndexOf('.')), k.slice(k.lastIndexOf('.') + 1)]; return f === 'all' ? organs.reduce((a, o) => a + o[key], 0) : (organs.find((o) => o.file === f) || {})[key]; };
+  document.querySelectorAll('[data-gate]').forEach((e) => { const v = val(e.getAttribute('data-gate')); if (typeof v === 'number') e.textContent = fmt(v); });
+  const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (crystal && faces.length) {
+    crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] ? 1 : 3)));
+    crystal.onHover((i) => { $('facet').textContent = labels[i % labels.length]; });
+    HOUSE.bindScroll(crystal, 0.9);
+  }
+  const openTo = (id) => { const t = document.getElementById(id); if (!t) return false; for (let e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; t.scrollIntoView({ block: 'start' }); return true; };
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = decodeURIComponent(a.getAttribute('href').slice(1)); if (id && openTo(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); } });
+  if (location.hash) openTo(decodeURIComponent(location.hash.slice(1)));
+  const after = $('mint-after');
+  for (const out of [$('liveWrap'), $('mintOut')]) if (after && out) new MutationObserver(() => { if (!out.classList.contains('hidden')) after.open = true; }).observe(out, { attributes: true, attributeFilter: ['class'] });
+  HOUSE.reveal(document);
+  HOUSE.light(document);
+})();
 </script>
 </body>
 </html>
