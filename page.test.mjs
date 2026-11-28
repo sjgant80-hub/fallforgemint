@@ -76,3 +76,11 @@ test('house: the credit line, the supplier and the name Kar are on the page', ()
   const t = flat(rd('index.html'));
   for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'agreed per deployment']) assert.ok(t.includes(s), s);
 });
+
+test('house: the one corrected fact in the old words — the live preview download is about 300 MB everywhere, never 400', () => {
+  const html = rd('index.html'), legacy = rd('page/legacy.html');
+  assert.ok(legacy.includes('about 400&nbsp;MB, cached after'), 'the old page said 400');
+  assert.ok(html.includes('about 300&nbsp;MB, cached after'), 'the kept old words now say 300');
+  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /400(&nbsp;|\s)MB/);
+  assert.match(html, /from about 400 MB to about 300 MB/, 'named in what changed');
+});

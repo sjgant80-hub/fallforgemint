@@ -26,7 +26,11 @@ const CREDIT = 'Powered by the Konomi architecture, created by Thomas Frumkin.';
 // ---- the old page, taken apart (nothing is thrown away) ------------------------------------------------------------
 // two marks are renamed, never their words: the old ◊ glyph (house rule: no private marks on a page) becomes ›, and
 // the old page's small "stat" boxes become "was-stat", so the house check counts only the three receipts as receipts
-const OLD = read('page/legacy.html').replace(/◊/g, '›').replace(/class="stat"/g, 'class="was-stat"').replace(/\.stat/g, '.was-stat');
+// one factual fault in the old words, corrected and named in "what changed" (rule: a factual fault in kept old words is
+// corrected; wording is not): the live preview's download was "about 400 MB"; its model files are 289.7 MB (source below)
+const SIZE_OLD = 'about 400&nbsp;MB, cached after', SIZE_NEW = 'about 300&nbsp;MB, cached after';
+if (!read('page/legacy.html').includes(SIZE_OLD)) throw new Error('the old page no longer says ' + SIZE_OLD);
+const OLD = read('page/legacy.html').replace(SIZE_OLD, SIZE_NEW).replace(/◊/g, '›').replace(/class="stat"/g, 'class="was-stat"').replace(/\.stat/g, '.was-stat');
 const pick = (re, what) => { const m = OLD.match(re); if (!m) throw new Error('page/legacy.html has no ' + what); return m; };
 const oldCss = pick(/<style>([\s\S]*?)<\/style>/, 'style sheet')[1];
 const head = OLD.slice(OLD.indexOf('<head>') + 6, OLD.indexOf('<style>'));
@@ -250,6 +254,7 @@ ${LOCAL_CSS.trim()}
       <p>This page was rebuilt to the house standard. Every part of the old page is below, one click away.</p>
       <p>The old page loaded its fonts from Google. It now uses fonts kept in this repository, so opening it contacts no other site.</p>
       <p>Two small things were renamed: a diamond-shaped symbol in the old headings is now ›, and an internal style name changed. No words changed.</p>
+      <p>One fact in the old words was wrong and is corrected: the live preview's download size, from about 400 MB to about 300 MB. Its model files total 289.7 MB at the model's host, read on 28 November 2026.</p>
       <p>The page script, the checked code and the records were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>
