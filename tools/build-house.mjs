@@ -119,6 +119,9 @@ function inline(ns, file) {
 
 // the old fonts were Google's; the old styles now name the house's vendored faces instead
 const oldScoped = scope(oldCss).replace(/'Libre Baskerville'/g, "'Fraunces'").replace(/'DM Sans'/g, "'Hanken Grotesk'").replace(/'IBM Plex Mono'/g, "'JetBrains Mono'");
+// "about 300 MB" (the live preview's download, in the limits): a typed figure, so its source: the page loads
+// Qwen2.5-0.5B-Instruct-q4f16_1-MLC; its files at mlc-ai on Hugging Face total 289.7 MB (278.0 MB of weights), plus the
+// small in-browser engine. Read from the host's file listing on 28 Nov 2026 (checked by the master window).
 const LOCAL_CSS = `
 @media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
 .jump{display:flex;flex-wrap:wrap;gap:6px 8px;padding:18px 0 4px}
@@ -237,7 +240,7 @@ ${LOCAL_CSS.trim()}
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>A few examples make a weak model. If your examples are poor, the scorecard will say it lost. That is the point of it.</p>
       <p>A bigger model can still do better. The recorded small model lost to ${esc(big.baseline.model)}, a model about seven times its size, on the same test questions.</p>
-      <p>The live preview in your browser downloads a small model the first time you press for it, about 400 MB, once. It comes from the model's own hosts.</p></div></details>
+      <p>The live preview in your browser downloads a small model the first time you press for it, about 300 MB, once. It comes from the model's own hosts.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
       <p>Your examples stay in your browser. Opening this page asks no other site for anything.</p>
       <p>The model you make is yours. It runs on your own machine. The code is open under the MIT licence.</p>

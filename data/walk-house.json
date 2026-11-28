@@ -40,7 +40,7 @@
   {
    "outcome": "fixed",
    "point": "\"That is large\": how large is the live preview's download?",
-   "why": "It now says about 400 MB, once, from the model's own hosts."
+   "why": "It now says about 300 MB, once, from the model's own hosts (the model files total 289.7 MB)."
   },
   {
    "outcome": "fixed",
