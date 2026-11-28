@@ -81,6 +81,6 @@ test('house: the one corrected fact in the old words — the live preview downlo
   const html = rd('index.html'), legacy = rd('page/legacy.html');
   assert.ok(legacy.includes('about 400&nbsp;MB, cached after'), 'the old page said 400');
   assert.ok(html.includes('about 300&nbsp;MB, cached after'), 'the kept old words now say 300');
-  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /400(&nbsp;|\s)MB/);
+  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, '').replace('from about 400 MB to about 300 MB', ''), /400(&nbsp;|\s)MB/, 'the only 400 left is the sentence that names the correction');
   assert.match(html, /from about 400 MB to about 300 MB/, 'named in what changed');
 });
